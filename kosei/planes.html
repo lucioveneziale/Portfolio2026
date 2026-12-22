@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan desplegable de Kosei</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="kosei.css">
+</head>
+<body>
+<main class="f-planes" id="sistema">
+          <article class="plan" data-density=".75">
+            <h4 class="plan-h"><button class="plan-btn" type="button" id="plan-2-btn" aria-expanded="false" aria-controls="plan-2">
+              <span class="plan-top"><span class="mono muted">Plan 02</span><span class="plan-tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
+              <span class="plan-name">Personalizado</span>
+              <span class="plan-price"><b>150</b><span class="mono">USD</span></span>
+              <span class="plan-hook">Tu marca, <em>a su máximo potencial.</em></span>
+              <canvas class="plan-ascii" aria-hidden="true"></canvas>
+            </button></h4>
+            <div class="plan-panel" id="plan-2" role="region" aria-labelledby="plan-2-btn"><div><div class="plan-body">
+              <p>Cuestionario y llamadas. Partimos de lo que ya tenés y lo llevamos a su máximo potencial, con mínimas correcciones.</p>
+            </div></div></div>
+          </article>
+</main>
+<script src="planes.js"></script>
+</body>
+</html>

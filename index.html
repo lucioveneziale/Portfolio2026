@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lucio Veneziale | Diseño gráfico, motion y 3D</title>
+  <meta name="description" content="Portfolio de Lucio Veneziale: identidad visual, afiches y editorial, motion graphics y modelado 3D. Diseñador gráfico y motion designer disponible para trabajo freelance remoto.">
+  <meta name="theme-color" content="#17181a">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/video/poster-hero.webp" type="image/webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/boot.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/videos.js" defer></script>
+  <script src="js/plans.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#inicio" aria-label="Lucio Veneziale, volver al inicio">
+      <img src="assets/img/iso.webp" alt="" width="112" height="112">
+      <span class="brand__txt mono">Lucio<br>Veneziale</span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones">
+      <ul class="nav__list">
+        <li><a href="#inicio" data-sec="inicio">Inicio</a></li>
+        <li><a href="#trabajos" data-sec="trabajos">Trabajos</a></li>
+        <li><a href="#sobre-mi" data-sec="sobre-mi">Sobre mí</a></li>
+        <li><a href="#servicios" data-sec="servicios">Servicios</a></li>
+        <li><a href="#contacto" data-sec="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sm nav__cta" href="#contacto">Escribime</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- INICIO -->
+  <section class="hero" id="inicio" aria-label="Inicio">
+    <video class="hero__video" data-src="assets/video/hero.webm" poster="assets/video/poster-hero.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <canvas class="hero__canvas" aria-hidden="true"></canvas>
+    <div class="wrap hero__in">
+      <div class="hero__copy" data-protect>
+        <p class="mono red" data-scramble>Lucio Veneziale · Portfolio 2026</p>
+        <h1 class="hero__title">Diseño gráfico <em>en movimiento.</em></h1>
+        <p class="hero__tag">Identidad visual, motion y 3D · Trabajo freelance remoto</p>
+      </div>
+      <div class="hero__foot">
+        <p class="hero__meta mono" data-protect><span class="scroll-cue" aria-hidden="true"></span>Diseñador gráfico y motion designer</p>
+        <p class="hero__note" data-protect><strong>Diseño con criterio</strong> para marcas, afiches y piezas audiovisuales. Del concepto a la entrega, <strong>con cuidado por el detalle</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <ul class="marquee__track" aria-label="Disciplinas">
+      <li>Identidad visual</li><li>Afiches y editorial</li><li>Motion graphics</li><li>Modelado 3D</li><li>Diseño web</li><li>Trabajo freelance remoto</li>
+      <li aria-hidden="true">Identidad visual</li><li aria-hidden="true">Afiches y editorial</li><li aria-hidden="true">Motion graphics</li><li aria-hidden="true">Modelado 3D</li><li aria-hidden="true">Diseño web</li><li aria-hidden="true">Trabajo freelance remoto</li>
+    </ul>
+  </div>
+
+  <!-- TRABAJOS -->
+  <section class="sec sec--work" id="trabajos" aria-labelledby="t-trabajos">
+    <header class="band">
+      <div class="wrap">
+        <h2 id="t-trabajos" class="band__title">Trabajos.</h2>
+      </div>
+    </header>
+    <div class="wrap">
+      <ol class="work-index mono red" aria-label="Índice de trabajos">
+        <li>01 Identidad visual y diseño web</li>
+        <li>02 Afiches y editorial</li>
+        <li>03 Motion graphics</li>
+        <li>04 Modelado 3D</li>
+      </ol>
+
+      <!-- 01 KOSEI -->
+      <article class="work" id="kosei" aria-labelledby="t-kosei">
+        <header class="work__head">
+          <p class="mono red" data-scramble>01 · Identidad visual · Diseño web</p>
+          <h3 id="t-kosei" class="work__title">Kosei <em>identidad visual y diseño web</em></h3>
+        </header>
+        <div class="work__body">
+          <p class="work__desc">Identidad visual y sitio web para Kosei (個性), un estudio de estética japonesa. El logotipo combina trazos geométricos y glitch, funciona en versión roja y blanca, y el sitio suma una máscara de píxeles y animaciones ASCII.</p>
+          <p><a class="link" href="https://lucioveneziale.github.io/KOSEI/" target="_blank" rel="noopener noreferrer">Ver el sitio de Kosei <span class="sr">(se abre en una pestaña nueva)</span><span aria-hidden="true"> ↗</span></a></p>
+        </div>
+        <figure class="live live--main"><iframe src="kosei/portada.html" title="Portada de Kosei, en vivo: mové el cursor para romper los píxeles" loading="lazy"></iframe><figcaption><h4>Header de píxeles</h4><p>Pasá el cursor: la máscara de píxeles se abre y deja ver el video.</p></figcaption></figure>
+        <h4 class="sub">Recursos web <em>que usé en el sitio</em></h4>
+        <ul class="feats">
+          <li class="live live--2"><iframe src="kosei/remeras.html" title="Remeras de Kosei en 3D, en vivo" loading="lazy"></iframe><h5>Remeras en 3D</h5><p>Arrastralas para girarlas 360°. El contorno se dibuja en caracteres ASCII.</p></li>
+          <li class="live"><iframe src="kosei/planes.html" title="Tarjeta de plan de Kosei, en vivo" loading="lazy"></iframe><h5>Planes con ASCII</h5><p>Se despliegan con una animación de caracteres.</p></li>
+          <li class="live"><iframe src="kosei/tramas.html" title="Tarjeta de proyecto de Kosei, en vivo" loading="lazy"></iframe><h5>Tramas y ASCII</h5><p>Medios tonos que se vuelven caracteres al pasar el cursor.</p></li>
+          <li class="live live--2"><iframe src="kosei/cristal.html" title="Tarjetas de cristal de Kosei, en vivo" loading="lazy"></iframe><h5>Tarjetas de cristal</h5><p>Paneles translúcidos que se inclinan y desenfocan el video de atrás.</p></li>
+          <li class="live live--3"><iframe src="kosei/video.html" title="Banda de video de Kosei, en vivo" loading="lazy"></iframe><h5>Video integrado</h5><p>Franjas en movimiento con texto por encima.</p></li>
+        </ul>
+        <dl class="meta">
+          <div><dt class="mono muted">Disciplina</dt><dd>Identidad visual, diseño web y animación</dd></div>
+          <div><dt class="mono muted">Programas</dt><dd>Illustrator, Photoshop, After Effects, VS Code</dd></div>
+          <div><dt class="mono muted">Recursos</dt><dd>Tipografía sans serif, estética japonesa y ASCII, paleta neutra con rojo</dd></div>
+        </dl>
+      </article>
+
+      <!-- 02 AFICHES -->
+      <article class="work" id="afiches" aria-labelledby="t-afiches">
+        <header class="work__head">
+          <p class="mono red" data-scramble>02 · Diseño editorial · Afiches</p>
+          <h3 id="t-afiches" class="work__title">Afiches <em>&amp; editorial</em></h3>
+        </header>
+        <ul class="posters">
+          <li><figure><img src="assets/img/afiche-ripcurl-640.webp" srcset="assets/img/afiche-ripcurl-640.webp 640w, assets/img/afiche-ripcurl-1280.webp 1280w" sizes="(min-width:1000px) 320px, (min-width:520px) 46vw, 92vw" alt="Afiche Rip Curl con un surfista en una ola y tipografía manuscrita" width="640" height="828" loading="lazy" decoding="async"><figcaption class="mono">Rip Curl</figcaption></figure></li>
+          <li><figure><img src="assets/img/afiche-lamashin-1-640.webp" srcset="assets/img/afiche-lamashin-1-640.webp 640w, assets/img/afiche-lamashin-1-1280.webp 1280w" sizes="(min-width:1000px) 320px, (min-width:520px) 46vw, 92vw" alt="Afiche La Mashin con un Ferrari rojo sobre un campo verde" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">La Mashin</figcaption></figure></li>
+          <li><figure><img src="assets/img/afiche-goodwood-640.webp" srcset="assets/img/afiche-goodwood-640.webp 640w, assets/img/afiche-goodwood-1280.webp 1280w" sizes="(min-width:1000px) 320px, (min-width:520px) 46vw, 92vw" alt="Afiche Goodwood: tipografía gigante en blanco y autos antiguos sobre una curva blanca, fondo bordó" width="640" height="800" loading="lazy" decoding="async"><figcaption class="mono">Goodwood</figcaption></figure></li>
+          <li><figure><img src="assets/img/afiche-cantwait-640.webp" srcset="assets/img/afiche-cantwait-640.webp 640w, assets/img/afiche-cantwait-1080.webp 1080w" sizes="(min-width:1000px) 320px, (min-width:520px) 46vw, 92vw" alt="Afiche tipográfico I can't wait en blanco y negro con trazos a mano" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">I can't wait</figcaption></figure></li>
+          <li><figure><img src="assets/img/afiche-lamashin-2-640.webp" srcset="assets/img/afiche-lamashin-2-640.webp 640w, assets/img/afiche-lamashin-2-1280.webp 1280w" sizes="(min-width:1000px) 320px, (min-width:520px) 46vw, 92vw" alt="Afiche La Mashin en San Isidro, evento automovilístico de Ferrari" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">La Mashin San Isidro</figcaption></figure></li>
+          <li><figure><img src="assets/img/afiche-beware-640.webp" srcset="assets/img/afiche-beware-640.webp 640w, assets/img/afiche-beware-1280.webp 1280w" sizes="(min-width:1000px) 320px, (min-width:520px) 46vw, 92vw" alt="Afiche Beware the Batman con el Batmobile, tipografía superpuesta y recuadros de imagen" width="640" height="793" loading="lazy" decoding="async"><figcaption class="mono">Beware the Batman</figcaption></figure></li>
+          <li><figure><img src="assets/img/afiche-batmagazine-640.webp" srcset="assets/img/afiche-batmagazine-640.webp 640w, assets/img/afiche-batmagazine-1080.webp 1080w" sizes="(min-width:1000px) 320px, (min-width:520px) 46vw, 92vw" alt="Página editorial The Batman en blanco y negro con tipografía condensada y texturas de papel" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">Batmagazine</figcaption></figure></li>
+          <li><figure><img src="assets/img/afiche-hyundai-640.webp" srcset="assets/img/afiche-hyundai-640.webp 640w, assets/img/afiche-hyundai-1280.webp 1280w" sizes="(min-width:1000px) 320px, (min-width:520px) 46vw, 92vw" alt="Afiche Unseen con el concept car Hyundai Vision 74 sobre un cielo celeste" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">Hyundai Vision 74</figcaption></figure></li>
+        </ul>
+        <div class="work__body">
+          <p class="work__desc">Selección de afiches y piezas editoriales: jerarquía tipográfica, composición, fotomontaje y tratamiento de imagen, resueltos en Photoshop, Illustrator e InDesign.</p>
+        </div>
+        <section class="piece" aria-labelledby="t-nur">
+          <div class="piece__img"><img src="assets/img/afiche-nurburgring-640.webp" srcset="assets/img/afiche-nurburgring-640.webp 640w, assets/img/afiche-nurburgring-1080.webp 1080w" sizes="(min-width:900px) 560px, 94vw" alt="Afiche Nürburgring 24hs, The Green Hell: un auto de carrera con humo delante del circuito al atardecer, banderas, helicóptero y lluvia" width="640" height="800" loading="lazy" decoding="async"></div>
+          <div class="piece__txt">
+            <p class="mono red" data-scramble>Tratamiento de imagen</p>
+            <h4 class="sub" id="t-nur">Nürburgring 24 horas</h4>
+            <p>Afiche promocional de turismo enfocado en el automovilismo.</p>
+            <p>Es un trabajo de tratamiento de imagen: reúne muchísimos elementos diferentes, como el auto, el circuito, las banderas, el helicóptero, los árboles, el humo y la lluvia, en una sola composición.</p>
+          </div>
+        </section>
+        <section class="piece piece--wide" aria-labelledby="t-folleto">
+          <div class="piece__txt">
+            <p class="mono red" data-scramble>Folletería · Adobe Illustrator</p>
+            <h4 class="sub" id="t-folleto">Ahora_si_ultimo.zip</h4>
+            <p><strong>Qué muestra.</strong> Un folleto guía para diseñadores sobre cómo exportar para formatos físicos: qué revisar antes de mandar un archivo a imprimir.</p>
+            <p><strong>Cómo está hecho.</strong> Trabajo hecho con Adobe Illustrator en el que apliqué tecnología del diseño: conocimientos de tintas y ajustes para impresión profesional, en un archivo bien armado para folletería.</p>
+          </div>
+          <ul class="folleto">
+            <li><img src="assets/img/folleto-tapa-800.webp" srcset="assets/img/folleto-tapa-800.webp 800w, assets/img/folleto-tapa-1800.webp 1800w" sizes="(min-width:1360px) 1296px, 94vw" alt="Tapa del folleto Ahora_si_ultimo.zip, cerrado y entreabierto, con un ojo en primer plano y barras de color CMYK" width="800" height="540" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/folleto-interior-800.webp" srcset="assets/img/folleto-interior-800.webp 800w, assets/img/folleto-interior-1240.webp 1240w" sizes="(min-width:640px) 47vw, 94vw" alt="Interior del tríptico: base del archivo, teoría del color, vector y mapa de bits, resolución, soportes y sistemas de impresión" width="800" height="645" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/folleto-exterior-800.webp" srcset="assets/img/folleto-exterior-800.webp 800w, assets/img/folleto-exterior-1240.webp 1240w" sizes="(min-width:640px) 47vw, 94vw" alt="Exterior del tríptico: tipografías, una tinta y negros, terminaciones, revisión de exportación y tapa" width="800" height="645" loading="lazy" decoding="async"></li>
+          </ul>
+        </section>
+        <dl class="meta">
+          <div><dt class="mono muted">Disciplina</dt><dd>Diseño editorial y afiches, impreso y digital</dd></div>
+          <div><dt class="mono muted">Programas</dt><dd>Photoshop, Illustrator, InDesign</dd></div>
+          <div><dt class="mono muted">Recursos</dt><dd>Fotografía, fotomontaje, tipografía y composición</dd></div>
+        </dl>
+      </article>
+
+      <!-- 03 MOTION -->
+      <article class="work" id="motion" aria-labelledby="t-motion">
+        <header class="work__head">
+          <p class="mono red" data-scramble>03 · Motion graphics · Edición</p>
+          <h3 id="t-motion" class="work__title">Motion <em>graphics</em></h3>
+        </header>
+        <ul class="clips">
+          <li class="clip clip--big"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/batman.webm" data-preview="assets/video/prev-batman.webm" poster="assets/video/poster-batman.webp" width="1280" height="948" aria-label="Batman × Indio Solari"></video></div><h4 class="clip__t">Batman × Indio Solari</h4><p class="clip__d">Edición de video de Batman con música del Indio Solari.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/bmw-m3.webm" data-preview="assets/video/prev-bmw-m3.webm" poster="assets/video/poster-bmw-m3.webp" width="1280" height="960" aria-label="BMW M3"></video></div><h4 class="clip__t">BMW M3</h4><p class="clip__d">Edición de video con el auto como protagonista.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/ripcurl.webm" data-preview="assets/video/prev-ripcurl.webm" poster="assets/video/poster-ripcurl.webp" width="1280" height="960" aria-label="Rip Curl Edit"></video></div><h4 class="clip__t">Rip Curl Edit</h4><p class="clip__d">Edición rítmica sobre metraje de surf con grano vintage.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/batman-2.webm" data-preview="assets/video/prev-batman-2.webm" poster="assets/video/poster-batman-2.webp" width="1280" height="830" aria-label="Batman × Indio Solari II"></video></div><h4 class="clip__t">Batman × Indio Solari II</h4><p class="clip__d">Segunda edición de Batman, con otro tema del Indio.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/kosei-reel.webm" data-preview="assets/video/prev-kosei-reel.webm" poster="assets/video/poster-kosei-reel.webp" width="1280" height="720" aria-label="Kosei"></video></div><h4 class="clip__t">Kosei</h4><p class="clip__d">Pieza de marca del estudio en motion graphics.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/nfs.webm" data-preview="assets/video/prev-nfs.webm" poster="assets/video/poster-nfs.webp" width="1280" height="720" aria-label="Need for Speed"></video></div><h4 class="clip__t">Need for Speed</h4><p class="clip__d">Intro con motion graphics.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/kosei-2.webm" data-preview="assets/video/prev-kosei-2.webm" data-silent poster="assets/video/poster-kosei-2.webp" width="1280" height="720" aria-label="Kosei 02"></video></div><h4 class="clip__t">Kosei 02</h4><p class="clip__d">Exploración visual en loop.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/kosei-3.webm" data-preview="assets/video/prev-kosei-3.webm" data-silent poster="assets/video/poster-kosei-3.webp" width="1920" height="1080" aria-label="Kosei 03"></video></div><h4 class="clip__t">Kosei 03</h4><p class="clip__d">Exploración visual en loop.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/rigor-rafaga.webm" data-preview="assets/video/prev-rigor-rafaga.webm" data-silent poster="assets/video/poster-rigor-rafaga.webp" width="1280" height="720" aria-label="Rigor: ráfaga"></video></div><h4 class="clip__t">Rigor: ráfaga</h4><p class="clip__d">Video promocional de 15 segundos para una marca, hecho en After Effects.</p></li>
+          <li class="clip"><div class="clip__box"><video controls preload="none" playsinline src="assets/video/rigor-videocaso.webm" data-preview="assets/video/prev-rigor-videocaso.webm" poster="assets/video/poster-rigor-videocaso.webp" width="1280" height="720" aria-label="Rigor: videocaso"></video></div><h4 class="clip__t">Rigor: videocaso</h4><p class="clip__d">Video promocional para la misma marca, hecho en After Effects.</p></li>
+        </ul>
+        <div class="work__body">
+          <p class="work__desc">Piezas en movimiento: intros, videos promocionales, ediciones musicales y exploraciones de marca, con títulos animados, interfaces HUD y efectos CRT y glitch.</p>
+        </div>
+        <dl class="meta">
+          <div><dt class="mono muted">Disciplina</dt><dd>Motion graphics y edición de video</dd></div>
+          <div><dt class="mono muted">Programas</dt><dd>After Effects</dd></div>
+          <div><dt class="mono muted">Recursos</dt><dd>Footage, música, Deep Glow, efectos CRT, glitch y motion blur</dd></div>
+        </dl>
+      </article>
+
+      <!-- 04 3D -->
+      <article class="work" id="modelado" aria-labelledby="t-3d">
+        <header class="work__head">
+          <p class="mono red" data-scramble>04 · Modelado 3D · Producto</p>
+          <h3 id="t-3d" class="work__title">Modelado <em>3D</em></h3>
+        </header>
+        <ul class="renders">
+          <li class="renders__main"><img src="assets/img/render-1-960.webp" srcset="assets/img/render-1-960.webp 960w, assets/img/render-1-1920.webp 1920w" sizes="(min-width:1360px) 1296px, 94vw" alt="Render de la cámara Reto de triple lente rodeada de discos rojos" width="960" height="540" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/render-2-960.webp" srcset="assets/img/render-2-960.webp 960w, assets/img/render-2-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render en primer plano y en ángulo de la cámara Reto" width="960" height="540" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/render-3-960.webp" srcset="assets/img/render-3-960.webp 960w, assets/img/render-3-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render de dos cámaras Reto en diagonal" width="960" height="540" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/render-4-960.webp" srcset="assets/img/render-4-960.webp 960w, assets/img/render-4-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render de la cámara Reto en tres cuartos sobre un pedestal" width="960" height="540" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/render-5-960.webp" srcset="assets/img/render-5-960.webp 960w, assets/img/render-5-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render frontal en primer plano de la cámara Reto y sus lentes" width="960" height="540" loading="lazy" decoding="async"></li>
+        </ul>
+        <div class="work__body">
+          <p class="work__desc">Modelado, materiales e iluminación de una cámara de triple lente con flash incorporado, presentada en una escena de producto.</p>
+        </div>
+        <dl class="meta">
+          <div><dt class="mono muted">Disciplina</dt><dd>Modelado 3D y render de producto</dd></div>
+          <div><dt class="mono muted">Programas</dt><dd>Cinema 4D</dd></div>
+          <div><dt class="mono muted">Recursos</dt><dd>Planos de referencia, materiales y texturas, iluminación</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="sec sec--alt" id="sobre-mi" aria-labelledby="t-sobre">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="t-sobre">Sobre mí<span class="red">.</span></h2>
+        <p class="mono muted">Diseñador gráfico<br>y motion designer</p>
+      </header>
+      <div class="about">
+        <div class="about__photo"><img src="assets/img/lucio-640.webp" srcset="assets/img/lucio-640.webp 640w, assets/img/lucio-1200.webp 1200w" sizes="(min-width:900px) 480px, 94vw" alt="Retrato de Lucio Veneziale" width="640" height="800" loading="lazy" decoding="async"></div>
+        <div class="about__txt">
+          <p class="about__lead">Soy diseñador gráfico y motion designer. Trabajo en diseño editorial, identidad visual, tratamiento de imagen, animación, modelado 3D y diseño web.</p>
+          <p>Combino creatividad, criterio técnico y herramientas digitales para llevar cada proyecto desde la idea hasta su entrega final, con conocimientos avanzados en inteligencia artificial aplicada al diseño y en automatización de flujos de trabajo.</p>
+          <h3 class="mono muted about__h">Formación</h3>
+          <p>Diseño Gráfico — Escuela Da Vinci</p>
+          <h3 class="mono muted about__h">Cualidades</h3>
+          <ul class="tags">
+            <li>Diseño editorial</li><li>Identidad y rebranding</li><li>Tratamiento de imagen</li><li>Motion graphics y video</li><li>Modelado y render 3D</li><li>Diseño web</li>
+          </ul>
+        </div>
+        <div class="skills">
+          <h3 class="skills__h">Habilidades</h3>
+          <ul class="apps">
+            <li><img src="assets/img/logos/ps.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">Photoshop</span></li>
+            <li><img src="assets/img/logos/ai.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">Illustrator</span></li>
+            <li><img src="assets/img/logos/id.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">InDesign</span></li>
+            <li><img src="assets/img/logos/ae.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">After Effects</span></li>
+            <li><img src="assets/img/logos/lr.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">Lightroom</span></li>
+            <li><img src="assets/img/logos/c4d.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">Cinema 4D</span></li>
+            <li><img src="assets/img/logos/vscode.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">VS Code</span></li>
+            <li><img src="assets/img/logos/claude.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">Claude</span></li>
+            <li><img src="assets/img/logos/claudecode.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">Claude Code</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS / SISTEMA INFORMATIVO -->
+  <section class="sec sysinfo" id="servicios" aria-labelledby="t-servicios">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="t-servicios">Servicios<span class="red">.</span></h2>
+        <p class="mono muted">Trabajo freelance<br>100 % remoto</p>
+      </header>
+
+      <div class="sheets">
+        <section class="sheet" aria-labelledby="t-planes">
+          <div class="sheet__top mono muted"><span data-scramble>Sistema informativo / planes</span><span>Hoja 01 de 02</span></div>
+          <h3 class="si-h" id="t-planes">Resultados con criterio, <em>del brief a la entrega.</em></h3>
+          <p class="si-lead">Trabajo de forma directa y a distancia. Antes de diseñar entiendo qué necesitás, a quién le habla tu marca o tu pieza y dónde va a vivir. Desde ahí propongo, exploro y refino hasta entregarte archivos listos para usar y organizados.</p>
+          <p class="si-hint mono muted">Tres alcances, del más puntual al más completo. Abrí cada uno para ver qué incluye. Cada presupuesto se cotiza según el proyecto.</p>
+
+          <div class="plans">
+            <article class="plan" data-density=".45">
+              <h4 class="plan__h"><button class="plan__btn" type="button" id="plan-1-btn" aria-expanded="false" aria-controls="plan-1">
+                <span class="plan__top"><span class="mono muted">Plan 01</span><span class="plan__tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
+                <span class="plan__name">Pieza puntual</span>
+                <span class="plan__price"><b>A cotizar</b></span>
+                <span class="plan__hook">Una pieza, <em>bien resuelta.</em></span>
+                <canvas class="plan__ascii" aria-hidden="true"></canvas>
+              </button></h4>
+              <div class="plan__panel" id="plan-1" role="group" aria-labelledby="plan-1-btn"><div><div class="plan__body">
+                <p>Un afiche, una portada, una pieza editorial o un video corto. Brief inicial, propuesta y entrega de los archivos listos para imprimir o publicar.</p>
+                <dl class="terms">
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>50 %</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>50 %</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>20 %</dd></div>
+                </dl>
+              </div></div></div>
+            </article>
+
+            <article class="plan" data-density=".75">
+              <h4 class="plan__h"><button class="plan__btn" type="button" id="plan-2-btn" aria-expanded="false" aria-controls="plan-2">
+                <span class="plan__top"><span class="mono muted">Plan 02</span><span class="plan__tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
+                <span class="plan__name">Proyecto</span>
+                <span class="plan__price"><b>A cotizar</b></span>
+                <span class="plan__hook">Una línea gráfica <em>completa.</em></span>
+                <canvas class="plan__ascii" aria-hidden="true"></canvas>
+              </button></h4>
+              <div class="plan__panel" id="plan-2" role="group" aria-labelledby="plan-2-btn"><div><div class="plan__body">
+                <p>Identidad visual, una serie de piezas, motion graphics o un modelado 3D de producto. Cuestionario, llamadas y entrega con archivos fuente ordenados.</p>
+                <dl class="terms">
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>50 %</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>50 %</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>20 %</dd></div>
+                </dl>
+              </div></div></div>
+            </article>
+
+            <article class="plan" data-density="1.15">
+              <h4 class="plan__h"><button class="plan__btn" type="button" id="plan-3-btn" aria-expanded="false" aria-controls="plan-3">
+                <span class="plan__top"><span class="mono muted">Plan 03</span><span class="plan__tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
+                <span class="plan__name">A medida</span>
+                <span class="plan__price"><b>A cotizar</b></span>
+                <span class="plan__hook">De la idea <em>a la entrega.</em></span>
+                <canvas class="plan__ascii" aria-hidden="true"></canvas>
+              </button></h4>
+              <div class="plan__panel" id="plan-3" role="group" aria-labelledby="plan-3-btn"><div><div class="plan__body">
+                <p>Marca, aplicaciones, motion y web en un mismo proyecto, con acompañamiento de principio a fin y libertad para explorar el concepto a fondo.</p>
+                <dl class="terms">
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>50 %</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>50 %</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
+                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>20 %</dd></div>
+                </dl>
+              </div></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="sheet" aria-labelledby="t-datos">
+          <div class="sheet__top mono muted"><span data-scramble>Sistema informativo / datos</span><span>Hoja 02 de 02</span></div>
+          <h3 class="si-h" id="t-datos">Modalidad y <em>formas de pago.</em></h3>
+          <div class="practical">
+            <div>
+              <p class="mono muted practical__label">Modalidad</p>
+              <div class="hours"><svg class="ico ico--xl" aria-hidden="true"><use href="#p-horario"/></svg><p>Trabajo <em>100 % remoto</em></p></div>
+              <p class="practical__note">Coordinamos por mail, WhatsApp o videollamada, según lo que te resulte más cómodo.</p>
+            </div>
+            <div>
+              <p class="mono muted practical__label">Medios de pago</p>
+              <ul class="pay">
+                <li><svg class="ico" aria-hidden="true"><use href="#p-transferencia"/></svg>Transferencia bancaria</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#p-efectivo"/></svg>Efectivo</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="sec contact" id="contacto" aria-labelledby="t-contacto">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="t-contacto">Contacto<span class="red">.</span></h2>
+        <p class="mono muted"><span class="dot" aria-hidden="true"></span>Disponible para trabajo<br>freelance remoto</p>
+      </header>
+      <div class="contact__grid">
+        <div class="contact__cta">
+          <p class="contact__big">¿Te gusta <em>lo que ves?</em></p>
+          <p class="contact__lead">Cada proyecto empieza con una conversación, y me encantaría conocer el tuyo. Trabajo con criterio, con cuidado por el detalle y con compromiso de principio a fin. Estoy disponible para trabajo freelance remoto. Escribime y empecemos algo juntos.</p>
+          <p class="contact__actions">
+            <a class="btn" href="https://wa.me/5491123165367?text=Hola%20Lucio%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20charlar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Escribime por WhatsApp <span class="sr">(se abre en una pestaña nueva)</span></a>
+            <a class="btn btn--ghost" href="mailto:luveneziale@gmail.com?subject=Consulta%20desde%20tu%20portfolio">Enviame un mail</a>
+          </p>
+        </div>
+        <address class="info">
+          <div class="info__row"><span class="mono muted">Mail</span><a class="info__v" href="mailto:luveneziale@gmail.com">luveneziale@gmail.com</a><button class="copy" type="button" data-copy="luveneziale@gmail.com" aria-label="Copiar el mail">Copiar</button></div>
+          <div class="info__row"><span class="mono muted">WhatsApp</span><a class="info__v" href="https://wa.me/5491123165367" target="_blank" rel="noopener noreferrer">+54 9 11 2316-5367</a><button class="copy" type="button" data-copy="+54 9 11 2316-5367" aria-label="Copiar el número de WhatsApp">Copiar</button></div>
+          <div class="info__row"><span class="mono muted">Instagram</span><a class="info__v" href="https://www.instagram.com/lvgraphic/" target="_blank" rel="noopener noreferrer">@lvgraphic</a><button class="copy" type="button" data-copy="@lvgraphic" aria-label="Copiar el usuario de Instagram">Copiar</button></div>
+        </address>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__row">
+      <p class="mono">Lucio Veneziale</p>
+      <p class="mono"><a href="#inicio">Volver al inicio ↑</a></p>
+      <p class="mono">Portfolio 2026</p>
+    </div>
+  </div>
+</footer>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="p-sena" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path class="acf" d="M12 5.5a6.5 6.5 0 0 0 0 13z"/></symbol>
+  <symbol id="p-correccion" viewBox="0 0 24 24"><path d="m4.5 19.5 1-4.2L16 4.8l3.2 3.2L8.7 18.5z"/><path class="ac" d="m13.8 7 3.2 3.2"/><path d="M13 20h6.5"/></symbol>
+  <symbol id="p-recargo" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path class="ac" d="M18.5 5.5 5.5 18.5"/></symbol>
+  <symbol id="p-horario" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/><circle class="acf" cx="12" cy="12" r="1.3"/></symbol>
+  <symbol id="p-efectivo" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1.2"/><path d="M6 10v4M18 10v4"/><circle class="acf" cx="12" cy="12" r="2.4"/></symbol>
+  <symbol id="p-transferencia" viewBox="0 0 24 24"><path d="M4 8.5h14M15 5.5l3 3-3 3"/><path class="ac" d="M20 15.5H6M9 12.5l-3 3 3 3"/></symbol>
+</svg>
+
+</body>
+</html>
