@@ -1,4 +1,4 @@
-/* LVGRAPHIC — portfolio web
+/* Lucio Veneziale — portfolio web
    Orden: reset → variables → base → utilidades → header → hero → marquee → secciones → trabajos → sobre mí → servicios → contacto → footer → movimiento reducido */
 
 /* ---------- reset ---------- */
@@ -88,13 +88,10 @@ em{font-style:italic;font-weight:300}
 /* el video va atenuado y con un degradé detrás del texto para asegurar el contraste */
 .hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(23,24,26,.88) 0%,rgba(23,24,26,.62) 42%,rgba(23,24,26,0) 72%),linear-gradient(0deg,rgba(23,24,26,.7) 0%,rgba(23,24,26,0) 34%)}
-.hero__canvas,.esfera,.hero__in{z-index:2}
+.hero__canvas,.hero__in{z-index:2}
 .hero__canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero__in{position:relative;height:100%;display:grid;grid-template-rows:1fr auto;padding-top:104px;padding-bottom:28px;pointer-events:none}
 .hero__in a,.hero__in button{pointer-events:auto}
-.esfera{position:absolute;right:max(6vw,calc((100vw - var(--wrap))/2 + 40px));top:50%;width:clamp(260px,29vw,430px);aspect-ratio:1;transform:translateY(-54%);pointer-events:none}
-.esfera img,.esfera canvas{position:absolute;inset:0;width:100%;height:100%}
-.esfera.is-3d img{opacity:0}
 .hero__copy{align-self:start;justify-self:start;width:fit-content}
 .hero__title{margin:.8rem 0 0;font-weight:500;font-size:clamp(2.8rem,7.6vw,6.8rem);line-height:.94;letter-spacing:-.045em;text-wrap:balance;max-width:10ch}
 .hero__title em{font-weight:300;letter-spacing:-.05em}
@@ -105,7 +102,7 @@ em{font-style:italic;font-weight:300}
 .hero__meta{background:var(--bg);padding:8px 12px;display:flex;gap:14px;align-items:center;max-width:100%}
 .scroll-cue{flex:none;display:inline-block;width:1px;height:28px;background:var(--text);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:760px){.hero{height:clamp(600px,90vh,780px)}.hero__note{max-width:100%}.esfera{top:auto;bottom:236px;right:16px;width:clamp(120px,36vw,200px);transform:none}}
+@media (max-width:760px){.hero{height:clamp(600px,90vh,780px)}.hero__note{max-width:100%}}
 
 /* ---------- marquee ---------- */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding-block:22px;background:var(--bg)}
@@ -142,20 +139,21 @@ em{font-style:italic;font-weight:300}
 .posters figure:hover img{transform:scale(1.03)}
 .posters figcaption{position:absolute;left:0;bottom:0;padding:.35rem .7rem;background:var(--bg);color:var(--text)}
 
-/* Kosei: captura del sitio y recursos web */
-.shot{display:block;margin-top:clamp(24px,3vw,36px);border:1px solid var(--line-2);overflow:hidden}
-.shot img{width:100%;transition:transform .6s var(--ease)}
-.shot:hover img{transform:scale(1.015)}
+/* Kosei: pedazos del sitio funcionando (carpeta kosei/) */
 .sub{font-weight:600;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.05;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px;margin-top:20px}
-.shot+.sub{margin-top:clamp(32px,4vw,56px)}
-.feat img{width:100%;height:clamp(220px,24vw,330px);object-fit:cover}
-.feat--2{grid-column:span 2}
-.feat h5{margin-top:12px;font-size:1.1rem;font-weight:600;letter-spacing:-.01em}
-.feat p{color:var(--text-2);max-width:48ch}
-@media (max-width:820px){.feats{grid-template-columns:1fr}.feat--2{grid-column:auto}.feat img{height:auto;aspect-ratio:16/10}}
+.live iframe{display:block;width:100%;height:440px;border:0;background:var(--bg-3)}
+.live--main{margin-top:clamp(24px,3vw,36px)}
+.live--main iframe{height:clamp(560px,56vw,740px)}
+.live--main+.sub{margin-top:clamp(32px,4vw,56px)}
+.live h4,.live h5{margin-top:12px;font-size:1.1rem;font-weight:600;letter-spacing:-.01em}
+.live p{color:var(--text-2);max-width:56ch}
+.live--2{grid-column:span 2}
+.live--3{grid-column:1/-1}
+.live--3 iframe{height:clamp(360px,42vw,560px)}
+@media (max-width:820px){.feats{grid-template-columns:minmax(0,1fr)}.live--2{grid-column:auto}}
 
-/* piezas destacadas: Nürburgring, folleto y revista */
+/* piezas destacadas: Nürburgring y folleto */
 .piece{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(48px,6vw,88px)}
 .piece__img img{width:100%}
 .piece__txt{display:grid;gap:14px;max-width:60ch}
@@ -167,30 +165,26 @@ em{font-style:italic;font-weight:300}
 .folleto li:first-child{grid-column:1/-1}
 @media (max-width:820px){.piece{grid-template-columns:1fr}}
 @media (max-width:640px){.folleto{grid-template-columns:1fr}}
-.mag{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(48px,6vw,88px);padding:clamp(20px,4vw,56px);background:var(--text);color:var(--bg)}
-.mag img{width:100%}
-.mag figcaption{display:grid;gap:10px;font-weight:600;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1;letter-spacing:-.04em}
-.mag em{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.4;letter-spacing:0;font-weight:400}
-@media (max-width:820px){.mag{grid-template-columns:1fr}}
 
 /* videos */
-.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
-.clip--full{grid-column:1/-1}
+/* el primero va a todo el ancho y los demás miden lo mismo */
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 12px}
+.clip--big{grid-column:1/-1}
 .clip__box{position:relative;background:#000}
-.clip video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
-.clip--4x3 video{aspect-ratio:4/3}
+.clip video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+/* la portada llena el recuadro; al reproducir se ve el cuadro completo */
+.clip__box.is-on video{object-fit:contain}
 .clip__t{margin-top:12px;font-size:1.1rem;font-weight:600;letter-spacing:-.01em}
 .clip__d{color:var(--text-2)}
-.clip__btn{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:end start;padding:0;border:0;background:rgba(23,24,26,.18);color:var(--text);cursor:pointer;transition:background .25s}
+.clip__btn{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:end start;padding:0;border:0;background:none;color:var(--text);cursor:pointer}
 .clip__btn[hidden]{display:none}
 .clip__btn:focus-visible{outline-offset:-4px}
-.clip__btn svg{width:72px;height:72px;padding:22px;fill:currentColor;background:var(--red);transition:transform .25s var(--ease)}
-.clip__btn:hover{background:rgba(23,24,26,0)}
-.clip__btn svg{transform-origin:0 100%}.clip__btn:hover svg{transform:scale(1.08)}
-.clip__btn--mini{place-items:center;inset:auto 10px 10px auto;width:44px;height:44px;background:var(--bg)}
-.clip__btn--mini:hover{background:var(--red)}
-.clip__btn--mini svg{transform-origin:center;width:20px;height:20px;padding:0;background:none}
-@media (max-width:640px){.clips{grid-template-columns:1fr}}
+.clip__btn svg{width:48px;height:48px;padding:13px;fill:currentColor;background:var(--red);transform-origin:0 100%;transition:transform .25s var(--ease)}
+.clip--big .clip__btn svg{width:64px;height:64px;padding:18px}
+.clip__btn:hover svg{transform:scale(1.12)}
+.clips__bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px;color:var(--text-2)}
+@media (max-width:1000px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.clips{grid-template-columns:minmax(0,1fr)}}
 
 .renders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .renders li{overflow:hidden}
@@ -251,20 +245,6 @@ html.js .plan__panel>div{opacity:0;visibility:hidden;transition:opacity .25s,vis
 html.js .plan.is-open .plan__panel{grid-template-rows:1fr}
 html.js .plan.is-open .plan__panel>div{opacity:1;visibility:visible;transition:opacity .4s .12s,visibility 0s}
 
-.agenda{margin-top:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
-.agenda li{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 18px 0 0}
-.agenda li::before{content:"";position:absolute;left:0;top:-4px;width:8px;height:8px;background:var(--text)}
-.agenda h4{font-size:1.1rem;font-weight:600;letter-spacing:-.01em}
-.agenda p{color:var(--text-2)}
-.who{align-self:flex-start;border:1px solid var(--line);border-radius:99px;padding:.15rem .7rem}
-.mark{display:flex;gap:8px;align-items:flex-start;margin-top:2px;font-weight:500}
-.mark::before{content:"";flex:none;width:8px;height:8px;margin-top:.5em;background:var(--red)}
-@media (max-width:1100px){
-  .agenda{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);padding-left:22px}
-  .agenda li{padding:0 0 28px}
-  .agenda li::before{left:-26px;top:8px}
-}
-
 .practical{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);margin-top:14px}
 @media (max-width:860px){.practical{grid-template-columns:1fr}}
 .practical__label{margin-bottom:10px}
@@ -291,21 +271,42 @@ html.js .plan.is-open .plan__panel>div{opacity:1;visibility:visible;transition:o
 
 /* ---------- footer ---------- */
 .foot{border-top:1px solid var(--line);background:var(--bg-2);padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
-.foot__logo{padding-top:clamp(40px,7vw,90px);font-weight:700;font-size:clamp(3rem,15.5vw,15rem);line-height:.9;letter-spacing:-.06em;color:var(--red);user-select:none}
 .foot__row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
 .foot__row a{text-decoration:none}
 .foot__row a:hover{color:var(--text)}
 
-/* ---------- aparición al hacer scroll (solo con JS) ---------- */
-html.js .work,html.js .sheet,html.js .about,html.js .contact__grid{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-html.js .is-in{opacity:1;transform:none}
+/* ---------- animaciones de texto y de scroll (clases que pone js/motion.js) ---------- */
+.ch{opacity:0}
+.ch.is-on{opacity:1}
+.ch.is-caret{box-shadow:.07em 0 0 var(--red-text)}
+.rv{opacity:0}
+.rv.is-in{animation:rise .8s var(--ease) both}
+.rv--wipe.is-in{animation:wipe 1s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(28px)}30%{opacity:1}to{opacity:1;clip-path:inset(0);transform:none}}
+
+/* atadas al scroll: las mueve el navegador, sin JavaScript; donde no hay soporte queda todo quieto */
+.progress{display:none}
+.band,.about__photo{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .progress{display:block;position:fixed;inset:0 0 auto 0;z-index:110;height:3px;background:var(--red);transform-origin:0 0;animation:progress linear both;animation-timeline:scroll(root)}
+    .band__title{animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    .renders__main img,.about__photo img{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+    .hero__copy{animation:leave linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+  }
+}
+@keyframes progress{from{transform:scaleX(0)}to{transform:none}}
+@keyframes slide{from{transform:translateX(9%)}to{transform:none}}
+@keyframes zoom{from{scale:1.14}to{scale:1}}
+@keyframes leave{from{opacity:1;transform:none}to{opacity:0;transform:translateY(90px)}}
+@media print{.ch,.rv{opacity:1}}
 
 /* ---------- movimiento reducido ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .marquee__track{width:auto;flex-wrap:wrap}
-  html.js .work,html.js .sheet,html.js .about,html.js .contact__grid{opacity:1;transform:none}
 }
 
 /* sin JavaScript la cabecera no se vuelve sólida al bajar: se deja fija */
