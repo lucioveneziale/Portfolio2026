@@ -59,7 +59,7 @@ em{font-style:italic;font-weight:300}
 .btn--sm{min-height:44px;padding:.55rem 1.1rem}
 .btn--ghost{background:transparent;color:var(--text);border-color:var(--line-2)}
 .btn--ghost:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
-.link{display:inline-block;padding-block:.5rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.35em;text-decoration-thickness:2px;transition:color .25s}
+.link{display:inline-block;padding-block:.65rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.35em;text-decoration-thickness:2px;transition:color .25s}
 .link:hover{color:var(--red-text)}
 .ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ico--lg{width:32px;height:32px}
@@ -123,8 +123,9 @@ em{font-style:italic;font-weight:300}
 /* ---------- trabajos ---------- */
 .work{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
 .work__head{margin-bottom:clamp(20px,3vw,36px)}
-.work__title{margin-top:.6rem;font-weight:600;font-size:clamp(2.2rem,6.4vw,5.6rem);line-height:.95;letter-spacing:-.05em;text-wrap:balance}
-.work__title em{display:block;font-weight:300}
+.work__title{margin-top:.6rem;font-weight:700;font-size:clamp(2.2rem,6.4vw,5.6rem);line-height:.95;letter-spacing:-.05em;text-wrap:balance}
+.work__title em{display:block;font-weight:inherit;font-style:normal}
+.work__title .hl{color:var(--red)}
 .work__body{display:grid;gap:8px;max-width:68ch;margin-top:clamp(20px,3vw,32px)}
 .work__desc{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--text-2)}
 .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(24px,3vw,36px);padding-top:18px;border-top:1px dashed var(--line-2)}
@@ -132,7 +133,7 @@ em{font-style:italic;font-weight:300}
 .meta dd{color:var(--text)}
 @media (max-width:760px){.meta{grid-template-columns:1fr;gap:18px}}
 
-.posters{columns:4 220px;column-gap:12px}
+.posters{columns:3 220px;column-gap:12px}
 .posters li{break-inside:avoid;margin-bottom:12px}
 .posters figure{position:relative;overflow:hidden;background:var(--bg-3)}
 .posters img{width:100%;transition:transform .6s var(--ease)}
@@ -195,6 +196,7 @@ em{font-style:italic;font-weight:300}
 
 /* ---------- sobre mí ---------- */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about__photo{border-radius:clamp(28px,3.4vw,46px)}
 .about__photo img{width:100%}
 .skills{grid-column:1/-1;padding-top:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
 .skills__h{margin-bottom:24px;font-weight:600;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.05;letter-spacing:-.035em}
@@ -263,7 +265,7 @@ html.js .plan.is-open .plan__panel>div{opacity:1;visibility:visible;transition:o
 .contact__actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
 .info{font-style:normal;display:grid;border-top:1px solid var(--line)}
 .info__row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
-.info__v{font-size:1.1rem;font-weight:500;text-decoration:none;overflow-wrap:anywhere;transition:color .25s}
+.info__v{display:flex;align-items:center;min-height:44px;font-size:1.1rem;font-weight:500;text-decoration:none;overflow-wrap:anywhere;transition:color .25s}
 .info__v:hover{color:var(--red-text)}
 .copy{min-height:44px;min-width:92px;padding:.4rem .9rem;background:transparent;border:1px solid var(--line-2);cursor:pointer;font-weight:500;transition:background .25s,color .25s}
 .copy:hover{background:var(--text);color:var(--bg)}
@@ -271,8 +273,8 @@ html.js .plan.is-open .plan__panel>div{opacity:1;visibility:visible;transition:o
 
 /* ---------- footer ---------- */
 .foot{border-top:1px solid var(--line);background:var(--bg-2);padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
-.foot__row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
-.foot__row a{text-decoration:none}
+.foot__row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
+.foot__row a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .foot__row a:hover{color:var(--text)}
 
 /* ---------- animaciones de texto y de scroll (clases que pone js/motion.js) ---------- */
