@@ -1,0 +1,11 @@
+# secretos y entorno
+.env
+.env.*
+*.pem
+*.key
+# dependencias y copias
+node_modules/
+*.bak
+*.zip
+.DS_Store
+Thumbs.db
