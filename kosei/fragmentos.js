@@ -7,54 +7,6 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const C={paper:'#f6f5f1',sand:'#e0dcd1',mist:'#c8d1d9',lemon:'#e5e3bc',red:'#930500',ink:'#1b1817'};
 if(reduce) $$('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 
-if($('.f-tramas')){
-const RAMP=' .·:-=+*%#@';
-const imgCache={};
-function loadImg(src){return imgCache[src]||(imgCache[src]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}))}
-$$('.card').forEach(card=>{
-  const p={t:'Hanabana Té',bg:C.paper,tex:'t-halftone-crema'}, cv=$('canvas',card), media=$('.media',card);
-  let raf=0, t0=0, grid2=null, mx=-1, my=-1, cols=0, rows=0, cw=0, ch=0;
-  async function build(){
-    const im=await loadImg(`assets/${p.tex}.webp`); if(!im) return null;
-    const r=media.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
-    cv.width=r.width*dpr; cv.height=r.height*dpr;
-    cw=8; ch=12; cols=Math.ceil(r.width/cw); rows=Math.ceil(r.height/ch);
-    const o=document.createElement('canvas'); o.width=cols; o.height=rows;
-    const x=o.getContext('2d',{willReadFrequently:true});
-    const s=Math.max(cols/im.width,rows*1.5/im.height);
-    x.drawImage(im,(cols-im.width*s)/2,(rows-im.height*s/1.5)/2,im.width*s,im.height*s/1.5);
-    let d; try{d=x.getImageData(0,0,cols,rows).data}catch(_){return null}
-    const g=new Float32Array(cols*rows);
-    for(let i=0;i<g.length;i++){g[i]=1-(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255}
-    return {g,dpr};
-  }
-  function draw(now){
-    const {g,dpr}=grid2, k=cv.getContext('2d');
-    const dark=p.bg===C.ink;
-    k.setTransform(dpr,0,0,dpr,0,0);
-    k.fillStyle=p.bg; k.fillRect(0,0,cv.width,cv.height);
-    k.font='500 11px "JetBrains Mono", monospace'; k.textBaseline='top';
-    const prog=reduce?1:Math.min(1,(now-t0)/650);
-    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-      let v=g[y*cols+x]; if(dark) v=1-v;
-      let ci=Math.min(RAMP.length-1,Math.floor(v*RAMP.length));
-      const dx=x*cw-mx, dy=y*ch-my, near=mx>=0&&dx*dx+dy*dy<70*70;
-      if(Math.random()>prog||near&&Math.random()<.35) ci=1+Math.floor(Math.random()*(RAMP.length-1));
-      if(ci===0) continue;
-      k.fillStyle=near?C.red:(dark?C.lemon:C.ink);
-      k.fillText(RAMP[ci],x*cw,y*ch);
-    }
-    raf=requestAnimationFrame(draw);
-  }
-  card.addEventListener('mouseenter',async()=>{
-    grid2=await build(); if(!grid2||!card.matches(':hover')) return;
-    t0=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(draw);
-  });
-  card.addEventListener('mousemove',e=>{const r=media.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
-  card.addEventListener('mouseleave',()=>{cancelAnimationFrame(raf);mx=my=-1});
-});
-}
-
 if($('.hero')){
 const hero=$('.hero'), hc=$('canvas',hero), hx=hc.getContext('2d');
 let HW=0,HH=0,cell=36,hcols=0,hrows=0,cells=[],protect=[],mouse={x:-999,y:-999},heroScroll=0;

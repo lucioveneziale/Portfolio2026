@@ -68,7 +68,7 @@
       type(jobs.get(e.target)); jobs.delete(e.target);
     });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.3 });
-  all(".band__title, .work__title, .sec-head h2").forEach(function (el) {
+  all(".band__title, .work__title, .sec-head h2, .fold--sec h2").forEach(function (el) {
     jobs.set(el, prepare(el)); ioType.observe(el);
   });
 

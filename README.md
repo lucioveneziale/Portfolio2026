@@ -2,6 +2,8 @@
 
 Sitio estático: HTML + CSS + JavaScript externos, sin dependencias, sin servidor y sin recolección de datos.
 
+Cada trabajo, Sobre mí y Servicios son `<details>`: se abren y cierran sin JavaScript.
+
 ## Estructura
 ```
 index.html
@@ -11,8 +13,9 @@ js/boot.js    marca la clase "js" (mejora progresiva)
 js/hero.js    portada: píxeles de cristal roto, al azar, sobre el video de fondo
 js/videos.js  vistas previas mudas en loop; el video completo con sonido se carga al hacer clic
 js/plans.js   servicios: trama ASCII de las tarjetas de planes (adaptada de Kosei)
-js/ui.js      cabecera, menú, enlaces activos, textos que se codifican, botones de copiar
+js/ui.js      cabecera, menú, secciones desplegables, enlaces activos, textos que se codifican, botones de copiar
 js/visor.js   amplía afiches, folletos y renders (sin JavaScript, el enlace abre la imagen grande)
+js/cine.js    recorrido 3D con el scroll en Afiches y Motion (adaptado de Codrops, licencia MIT)
 js/motion.js  títulos que se escriben y piezas que aparecen al hacer scroll
 kosei/        pedazos del sitio de Kosei que se ven funcionando en Trabajos (código tomado de ese sitio)
 assets/img    imágenes en WebP (sin EXIF)

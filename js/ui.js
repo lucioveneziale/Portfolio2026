@@ -10,22 +10,36 @@
     if (e.target.closest("a") && menu.hidePopover && menu.matches(":popover-open")) menu.hidePopover();
   });
 
-  /* cabecera sólida al bajar + enlace activo (aria-current) */
-  function track(sel, first) {
-    var links = Array.prototype.slice.call(document.querySelectorAll(sel));
-    var secs = links.map(function (a) { return document.getElementById(a.getAttribute("data-sec")); });
-    return function () {
-      var y = window.innerHeight * 0.35, cur = first ? links[0] : null;
-      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) cur = links[i]; });
-      links.forEach(function (l) {
-        if (l === cur) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current");
-      });
-    };
+  /* secciones desplegables: un enlace a una sección también la abre */
+  function openFor(hash) {
+    var t = hash.length > 1 && document.getElementById(hash.slice(1));
+    if (t && t.matches("details")) t.open = true;
   }
-  var markSection = track(".nav__list a", true), markWork = track(".work-index a", false);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a) openFor(a.getAttribute("href"));
+  });
+  openFor(location.hash);
+  /* al abrir, la sección sube a su lugar; al cerrar desde el medio, se vuelve a su portada */
+  Array.prototype.forEach.call(document.querySelectorAll(".fold > summary"), function (s) {
+    s.addEventListener("click", function () {
+      var d = s.parentNode;
+      requestAnimationFrame(function () {
+        if (d.open || d.getBoundingClientRect().top < 72) d.scrollIntoView({ behavior: d.open ? "auto" : "instant" });
+      });
+    });
+  });
+
+  /* cabecera sólida al bajar + enlace activo (aria-current) */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav__list a"));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute("data-sec")); });
   function onScroll() {
     nav.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.5);
-    markSection(); markWork();
+    var y = window.innerHeight * 0.35, cur = links[0];
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) cur = links[i]; });
+    links.forEach(function (l) {
+      if (l === cur) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current");
+    });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
