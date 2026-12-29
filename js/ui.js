@@ -1,5 +1,5 @@
 "use strict";
-/* Interfaz: cabecera, enlace activo, texto que se codifica y botones de copiar. */
+/* Interfaz: cabecera, enlace activo, secciones desplegables y texto que se codifica. */
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nav = document.getElementById("nav");
@@ -65,19 +65,4 @@
     }, { threshold: 0.6 });
     Array.prototype.forEach.call(document.querySelectorAll("[data-scramble]"), function (el) { ioScr.observe(el); });
   }
-
-  /* copiar datos de contacto */
-  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
-    b.addEventListener("click", function () {
-      var v = b.getAttribute("data-copy");
-      function done(msg) { b.textContent = msg; setTimeout(function () { b.textContent = "Copiar"; }, 1600); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(v).then(function () { done("Copiado"); }, function () { fallback(); });
-      } else { fallback(); }
-      function fallback() {
-        var target = b.previousElementSibling, sel = window.getSelection(), rg = document.createRange();
-        rg.selectNodeContents(target); sel.removeAllRanges(); sel.addRange(rg); done("Seleccionado");
-      }
-    });
-  });
 })();

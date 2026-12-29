@@ -9,13 +9,21 @@
   var box = document.createElement("dialog");
   box.className = "visor";
   box.setAttribute("aria-label", "Pieza ampliada");
-  box.innerHTML =
-    '<div class="visor__bar"><p class="visor__n mono" aria-live="polite"></p><button class="copy" type="button" data-do="close">Cerrar</button></div>' +
-    '<img class="visor__img" alt="">' +
-    '<div class="visor__bar"><button class="copy" type="button" data-do="prev">Anterior</button><button class="copy" type="button" data-do="next">Siguiente</button></div>';
+  function make(tag, cls, text, act) {
+    var el = document.createElement(tag);
+    el.className = cls;
+    if (text) el.textContent = text;
+    if (act) { el.type = "button"; el.setAttribute("data-do", act); }
+    return el;
+  }
+  var top = make("div", "visor__bar"), bottom = make("div", "visor__bar");
+  var img = make("img", "visor__img"), count = make("p", "visor__n mono");
+  count.setAttribute("aria-live", "polite"); img.alt = "";
+  top.append(count, make("button", "copy", "Cerrar", "close"));
+  bottom.append(make("button", "copy", "Anterior", "prev"), make("button", "copy", "Siguiente", "next"));
+  box.append(top, img, bottom);
   document.body.appendChild(box);
 
-  var img = box.querySelector("img"), count = box.querySelector(".visor__n");
   var set = [], at = 0, startX = null;
 
   function show(i) {

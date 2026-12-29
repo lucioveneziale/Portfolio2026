@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio de Lucio Veneziale: identidad visual, afiches y editorial, motion graphics y modelado 3D. Diseñador gráfico y motion designer disponible para trabajo freelance remoto.">
   <meta name="theme-color" content="#17181a">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -98,13 +98,13 @@
             <p class="work__desc">Identidad visual y sitio web para Kosei (個性), un estudio de estética japonesa. El logotipo combina trazos geométricos y glitch, funciona en versión roja y blanca, y el sitio suma una máscara de píxeles y animaciones ASCII.</p>
           </details>
         </div>
-        <figure class="live live--main"><iframe src="kosei/portada.html" title="Portada de Kosei, en vivo: mové el cursor para romper los píxeles" loading="lazy"></iframe><figcaption><details class="note"><summary><h4>Header de píxeles</h4></summary><p>Pasá el cursor: la máscara de píxeles se abre y deja ver el video.</p></details></figcaption></figure>
+        <figure class="live live--main"><iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="kosei/portada.html" title="Portada de Kosei, en vivo: mové el cursor para romper los píxeles" loading="lazy"></iframe><figcaption><details class="note"><summary><h4>Header de píxeles</h4></summary><p>Pasá el cursor: la máscara de píxeles se abre y deja ver el video.</p></details></figcaption></figure>
         <h4 class="sub">Recursos web <em>que usé en el sitio</em></h4>
         <ul class="feats">
-          <li class="live live--2"><iframe src="kosei/remeras.html" title="Remeras de Kosei en 3D, en vivo" loading="lazy"></iframe><details class="note"><summary><h5>Remeras en 3D</h5></summary><p>Arrastralas para girarlas 360°. El contorno se dibuja en caracteres ASCII.</p></details></li>
-          <li class="live"><iframe src="kosei/planes.html" title="Tarjeta de plan de Kosei, en vivo" loading="lazy"></iframe><details class="note"><summary><h5>Planes con ASCII</h5></summary><p>Se despliegan con una animación de caracteres. El precio es parte del sitio de Kosei, no de mis servicios.</p></details></li>
-          <li class="live live--3"><iframe src="kosei/cristal.html" title="Tarjetas de cristal de Kosei, en vivo" loading="lazy"></iframe><details class="note"><summary><h5>Tarjetas de cristal</h5></summary><p>Paneles translúcidos que se inclinan y desenfocan el video de atrás.</p></details></li>
-          <li class="live live--3"><iframe src="kosei/video.html" title="Banda de video de Kosei, en vivo" loading="lazy"></iframe><details class="note"><summary><h5>Video integrado</h5></summary><p>Franjas en movimiento con texto por encima.</p></details></li>
+          <li class="live live--2"><iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="kosei/remeras.html" title="Remeras de Kosei en 3D, en vivo" loading="lazy"></iframe><details class="note"><summary><h5>Remeras en 3D</h5></summary><p>Arrastralas para girarlas 360°. El contorno se dibuja en caracteres ASCII.</p></details></li>
+          <li class="live"><iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="kosei/planes.html" title="Tarjeta de plan de Kosei, en vivo" loading="lazy"></iframe><details class="note"><summary><h5>Planes con ASCII</h5></summary><p>Se despliegan con una animación de caracteres. El precio es parte del sitio de Kosei, no de mis servicios.</p></details></li>
+          <li class="live live--3"><iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="kosei/cristal.html" title="Tarjetas de cristal de Kosei, en vivo" loading="lazy"></iframe><details class="note"><summary><h5>Tarjetas de cristal</h5></summary><p>Paneles translúcidos que se inclinan y desenfocan el video de atrás.</p></details></li>
+          <li class="live live--3"><iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="kosei/video.html" title="Banda de video de Kosei, en vivo" loading="lazy"></iframe><details class="note"><summary><h5>Video integrado</h5></summary><p>Franjas en movimiento con texto por encima.</p></details></li>
         </ul>
         <details class="more">
           <summary><span class="when-shut">Mostrar más</span><span class="when-open">Mostrar menos</span><span class="sr"> sobre disciplina, programas y recursos de Kosei</span></summary>
@@ -324,17 +324,20 @@
               <a class="btn btn--ghost plan__cta" href="https://wa.me/5491123165367?text=Hola%20Lucio%2C%20vi%20tu%20portfolio%20y%20quiero%20consultarte%20por%20el%20plan%20%22A%20medida%22." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span class="sr">sobre A medida (se abre en una pestaña nueva)</span></a>
             </article>
           </div>
-          <h4 class="terms__h">Condiciones, iguales para los tres</h4>
-          <dl class="terms">
+        </section>
+
+        <div class="drops">
+          <details class="drop">
+            <summary><h3>Condiciones</h3></summary>
+            <dl class="terms">
             <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>50 %</dd></div>
             <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>50 %</dd></div>
             <div><dt><svg class="ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
             <div><dt><svg class="ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>20 %</dd></div>
           </dl>
-        </section>
-
-        <section class="sheet" aria-labelledby="t-datos">
-          <h3 class="si-h" id="t-datos">Modalidad y <em>formas de pago.</em></h3>
+          </details>
+          <details class="drop">
+            <summary><h3>Modalidad y formas de pago</h3></summary>
           <div class="practical">
             <div>
               <p class="mono muted practical__label">Modalidad</p>
@@ -349,7 +352,8 @@
               </ul>
             </div>
           </div>
-        </section>
+          </details>
+        </div>
       </div>
         </div>
       </details>
@@ -359,24 +363,20 @@
   <!-- CONTACTO -->
   <section class="sec contact" id="contacto" aria-labelledby="t-contacto">
     <div class="wrap">
-      <header class="sec-head">
-        <h2 id="t-contacto">Contacto<span class="red">.</span></h2>
-        <p class="mono muted"><span class="dot" aria-hidden="true"></span>Disponible para trabajo<br>freelance remoto</p>
-      </header>
       <div class="contact__grid">
         <div class="contact__cta">
           <p class="contact__big">¿Te gusta <em>lo que ves?</em></p>
           <p class="contact__lead">Cada proyecto empieza con una conversación, y me encantaría conocer el tuyo. Trabajo con criterio, con cuidado por el detalle y con compromiso de principio a fin. Estoy disponible para trabajo freelance remoto. Escribime y empecemos algo juntos.</p>
-          <p class="contact__actions">
+        </div>
+        <div class="contact__box">
+          <h2 id="t-contacto">Contacto<span class="red">.</span></h2>
+          <p class="mono muted"><span class="dot" aria-hidden="true"></span>Disponible para trabajo remoto y freelance</p>
+          <address class="contact__actions">
             <a class="btn" href="https://wa.me/5491123165367?text=Hola%20Lucio%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20charlar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Escribime por WhatsApp <span class="sr">(se abre en una pestaña nueva)</span></a>
             <a class="btn btn--ghost" href="mailto:luveneziale@gmail.com?subject=Consulta%20desde%20tu%20portfolio">Enviame un mail</a>
-          </p>
+            <a class="btn btn--ghost" href="https://www.instagram.com/lvgraphic/" target="_blank" rel="noopener noreferrer">Instagram <span class="sr">(se abre en una pestaña nueva)</span></a>
+          </address>
         </div>
-        <address class="info">
-          <div class="info__row"><span class="mono muted">Mail</span><a class="info__v" href="mailto:luveneziale@gmail.com">luveneziale@gmail.com</a><button class="copy" type="button" data-copy="luveneziale@gmail.com" aria-label="Copiar el mail">Copiar</button></div>
-          <div class="info__row"><span class="mono muted">WhatsApp</span><a class="info__v" href="https://wa.me/5491123165367" target="_blank" rel="noopener noreferrer">+54 9 11 2316-5367</a><button class="copy" type="button" data-copy="+54 9 11 2316-5367" aria-label="Copiar el número de WhatsApp">Copiar</button></div>
-          <div class="info__row"><span class="mono muted">Instagram</span><a class="info__v" href="https://www.instagram.com/lvgraphic/" target="_blank" rel="noopener noreferrer">@lvgraphic</a><button class="copy" type="button" data-copy="@lvgraphic" aria-label="Copiar el usuario de Instagram">Copiar</button></div>
-        </address>
       </div>
     </div>
   </section>

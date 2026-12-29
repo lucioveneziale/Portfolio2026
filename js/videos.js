@@ -41,7 +41,9 @@
     var c = { v: v, box: v.parentNode, btn: btn, full: v.getAttribute("src"), visible: false, loaded: false };
     btn.type = "button"; btn.className = "clip__btn";
     btn.setAttribute("aria-label", (silent ? "Ver completo: " : "Ver completo con sonido: ") + v.getAttribute("aria-label"));
-    btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (silent ? PLAY : SOUND) + '"/></svg>';
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
+    svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("aria-hidden", "true");
+    path.setAttribute("d", silent ? PLAY : SOUND); svg.appendChild(path); btn.appendChild(svg);
     v.controls = false; v.muted = true; v.loop = true; v.removeAttribute("src"); v.load();
     c.box.appendChild(btn);
     btn.addEventListener("click", function () { open(c); });
