@@ -36,7 +36,7 @@ assets/fonts  Montserrat y Space Mono alojadas (WOFF2)
 ## Seguridad
 Revisado el 29/12/2026 con el protocolo propio de auditoría. Alcance: el código, el historial del repositorio y el sitio publicado. No incluye la cuenta de GitHub ni la infraestructura de GitHub Pages.
 - **Content-Security-Policy** en `<meta>`: parte de `default-src 'none'` y habilita solo recursos propios, sin `unsafe-inline` ni `unsafe-eval`. Trusted Types impide insertar HTML desde JavaScript (donde el navegador lo soporta).
-- **Pedazos de `kosei/`:** van en `<iframe sandbox>`, aislados de la página principal. Con un servidor local (http) el navegador puede mostrarlos sin estilo; en el sitio publicado se ven bien. Su único tercero es Google Fonts.
+- **Pedazos de `kosei/`:** van en `<iframe sandbox>`, aislados de la página principal. Con un servidor local (http) el navegador puede mostrarlos sin estilo; en el sitio publicado se ven bien. Sus tipografías también están alojadas acá (licencias OFL en `assets/fonts/`): el sitio no carga nada de terceros.
 - Sin formularios, cookies, almacenamiento local ni scripts de terceros. Los enlaces externos llevan `rel="noopener noreferrer"`.
 - Sin claves ni archivos sensibles en el código o en el historial. HTTPS forzado, sin contenido mixto.
 - **Límite de GitHub Pages:** no deja configurar cabeceras HTTP, por eso faltan `frame-ancestors`, `X-Content-Type-Options` y `Permissions-Policy`.
