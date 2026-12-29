@@ -32,7 +32,8 @@
     active = c;
     c.v.pause(); c.v.src = c.full; c.v.loop = false; c.v.muted = false; c.v.controls = true;
     c.box.classList.add("is-on"); c.btn.hidden = true;
-    play(c.v); c.v.focus();
+    play(c.v); c.v.focus({ preventScroll: true });
+    c.box.scrollIntoView({ block: "center" }); // al reproducirse crece a todo el ancho
   }
 
   var items = clips.map(function (v) {

@@ -1,11 +1,10 @@
 "use strict";
-/* Servicios: tarjetas de planes con animación ASCII (adaptado del sistema informativo de Kosei).
-   Escritorio: pasar el cursor abre, clic fija. Táctil: un toque abre y otro cierra. Escape cierra. */
+/* Servicios: trama ASCII de las tarjetas de planes (adaptada del sistema informativo de Kosei).
+   Se dibuja una vez, cuando la tarjeta entra en pantalla. */
 (function () {
   var root = document.getElementById("servicios");
   if (!root) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var hoverMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
   var RAMP = " .·:-=+*%#@";
   var css = getComputedStyle(document.documentElement);
   var INK = css.getPropertyValue("--text").trim() || "#ecebe8";
@@ -15,10 +14,9 @@
   function hash(i, j) { var v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); }
 
   var api = Array.prototype.map.call(root.querySelectorAll(".plan"), function (plan) {
-    var btn = plan.querySelector(".plan__btn");
     var cv = plan.querySelector(".plan__ascii");
     var dens = parseFloat(plan.getAttribute("data-density")) || 0.5;
-    var st = { open: false, pinned: false, visible: false, shown: 0, raf: 0, last: 0, cols: 0, rows: 0, dpr: 1, field: null };
+    var st = { open: false, visible: false, shown: 0, raf: 0, last: 0, cols: 0, rows: 0, dpr: 1, field: null };
 
     function setup() {
       var r = cv.getBoundingClientRect();
@@ -84,27 +82,7 @@
       if (reduce || !st.visible) { st.shown = st.open ? 1 : 0; draw(); return; }
       st.raf = requestAnimationFrame(tick);
     }
-    function set(open) {
-      if (st.open === open) return;
-      st.open = open;
-      btn.setAttribute("aria-expanded", String(open));
-      plan.classList.toggle("is-open", open);
-      animate();
-    }
-    function pin(p) { st.pinned = p; plan.classList.toggle("is-pinned", p); }
-
-    btn.addEventListener("click", function () {
-      if (hoverMQ.matches) { pin(!st.pinned); set(st.pinned); }
-      else { set(!st.open); pin(st.open); }
-    });
-    plan.addEventListener("mouseenter", function () { if (hoverMQ.matches) set(true); });
-    plan.addEventListener("mouseleave", function () { if (hoverMQ.matches && !st.pinned) set(false); });
-
-    return { plan: plan, st: st, setup: setup, draw: draw, animate: animate, close: function () { pin(false); set(false); } };
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") api.forEach(function (a) { if (a.st.open) a.close(); });
+    return { plan: plan, st: st, setup: setup, draw: draw, animate: animate };
   });
 
   if ("IntersectionObserver" in window) {
@@ -112,7 +90,7 @@
       es.forEach(function (e) {
         var a = api.filter(function (x) { return x.plan === e.target; })[0];
         a.st.visible = e.isIntersecting;
-        if (e.isIntersecting) { if (!a.st.field) a.setup(); a.animate(); }
+        if (e.isIntersecting) { if (!a.st.field) a.setup(); a.st.open = true; a.animate(); }
       });
     }, { rootMargin: "60px" });
     api.forEach(function (a) { io.observe(a.plan); });

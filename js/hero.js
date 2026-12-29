@@ -170,6 +170,7 @@
   // con movimiento reducido queda el póster, sin video ni animación
   if (reduce) return;
   requestAnimationFrame(loop);
+  if (navigator.connection && navigator.connection.saveData) return; // con ahorro de datos alcanza el póster
   // el video se carga recién después de la página, para que el póster aparezca enseguida
   function start() { video.src = video.getAttribute("data-src"); video.removeAttribute("data-src"); play(); }
   if (document.readyState === "complete") start(); else window.addEventListener("load", start);

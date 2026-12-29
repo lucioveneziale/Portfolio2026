@@ -68,14 +68,12 @@
       type(jobs.get(e.target)); jobs.delete(e.target);
     });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.3 });
-  all(".band__title, .work__title, .sub, .sec-head h2, .about__lead, .skills__h, .si-h, .contact__big").forEach(function (el) {
+  all(".band__title, .work__title, .sec-head h2").forEach(function (el) {
     jobs.set(el, prepare(el)); ioType.observe(el);
   });
 
   /* ---------- entradas al hacer scroll ---------- */
-  var RISE = ".hero__foot > *, .work-index li, .work__body > *, .live, .clips__bar, .clip, .meta > div, .piece__txt > p:not(.mono), " +
-    ".about__txt > :not(.about__lead):not(.tags), .tags li, .apps li, .si-lead, .si-hint, .plan, .practical > div, " +
-    ".contact__lead, .contact__actions, .info__row";
+  var RISE = ".live, .clip, .plan"; // solo piezas: el texto para leer está siempre visible
   var WIPE = ".posters li, .piece__img, .folleto li, .renders li, .about__photo"; // imágenes: se descubren de abajo hacia arriba
 
   var ioIn = new IntersectionObserver(function (es) {

@@ -19,6 +19,7 @@
   <script src="js/plans.js" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/motion.js" defer></script>
+  <script src="js/visor.js" defer></script>
 </head>
 <body>
 
@@ -32,7 +33,7 @@
       <img src="assets/img/iso.webp" alt="" width="112" height="112">
       <span class="brand__txt mono">Lucio<br>Veneziale</span>
     </a>
-    <nav class="nav__links" aria-label="Secciones">
+    <nav class="nav__links" id="menu" popover aria-label="Secciones">
       <ul class="nav__list">
         <li><a href="#inicio" data-sec="inicio">Inicio</a></li>
         <li><a href="#trabajos" data-sec="trabajos">Trabajos</a></li>
@@ -42,6 +43,7 @@
       </ul>
     </nav>
     <a class="btn btn--sm nav__cta" href="#contacto">Escribime</a>
+    <button class="btn btn--sm btn--ghost nav__menu" type="button" popovertarget="menu">Menú</button>
   </div>
 </header>
 
@@ -56,6 +58,7 @@
         <p class="mono red" data-scramble>Lucio Veneziale · Portfolio 2026</p>
         <h1 class="hero__title">Diseño gráfico <em>en movimiento.</em></h1>
         <p class="hero__tag">Identidad visual, motion y 3D · Trabajo freelance remoto</p>
+        <p class="hero__cta"><a class="btn" href="#trabajos">Ver trabajos</a></p>
       </div>
       <div class="hero__foot">
         <p class="hero__meta mono" data-protect><span class="scroll-cue" aria-hidden="true"></span>Diseñador gráfico y motion designer</p>
@@ -79,12 +82,14 @@
       </div>
     </header>
     <div class="wrap">
-      <ol class="work-index mono red" aria-label="Índice de trabajos">
-        <li>01 Identidad visual y diseño web</li>
-        <li>02 Afiches y editorial</li>
-        <li>03 Motion graphics</li>
-        <li>04 Modelado 3D</li>
-      </ol>
+      <nav class="work-index" aria-label="Trabajos">
+        <ul class="mono">
+          <li><a href="#kosei" data-sec="kosei"><span>01 </span>Kosei</a></li>
+          <li><a href="#afiches" data-sec="afiches"><span>02 </span>Afiches</a></li>
+          <li><a href="#motion" data-sec="motion"><span>03 </span>Motion</a></li>
+          <li><a href="#modelado" data-sec="modelado"><span>04 </span>3D</a></li>
+        </ul>
+      </nav>
 
       <!-- 01 KOSEI -->
       <article class="work" id="kosei" aria-labelledby="t-kosei">
@@ -100,7 +105,7 @@
         <h4 class="sub">Recursos web <em>que usé en el sitio</em></h4>
         <ul class="feats">
           <li class="live live--2"><iframe src="kosei/remeras.html" title="Remeras de Kosei en 3D, en vivo" loading="lazy"></iframe><h5>Remeras en 3D</h5><p>Arrastralas para girarlas 360°. El contorno se dibuja en caracteres ASCII.</p></li>
-          <li class="live"><iframe src="kosei/planes.html" title="Tarjeta de plan de Kosei, en vivo" loading="lazy"></iframe><h5>Planes con ASCII</h5><p>Se despliegan con una animación de caracteres.</p></li>
+          <li class="live"><iframe src="kosei/planes.html" title="Tarjeta de plan de Kosei, en vivo" loading="lazy"></iframe><h5>Planes con ASCII</h5><p>Se despliegan con una animación de caracteres. El precio es parte del sitio de Kosei.</p></li>
           <li class="live"><iframe src="kosei/tramas.html" title="Tarjeta de proyecto de Kosei, en vivo" loading="lazy"></iframe><h5>Tramas y ASCII</h5><p>Medios tonos que se vuelven caracteres al pasar el cursor.</p></li>
           <li class="live live--2"><iframe src="kosei/cristal.html" title="Tarjetas de cristal de Kosei, en vivo" loading="lazy"></iframe><h5>Tarjetas de cristal</h5><p>Paneles translúcidos que se inclinan y desenfocan el video de atrás.</p></li>
           <li class="live live--3"><iframe src="kosei/video.html" title="Banda de video de Kosei, en vivo" loading="lazy"></iframe><h5>Video integrado</h5><p>Franjas en movimiento con texto por encima.</p></li>
@@ -118,16 +123,17 @@
           <p class="mono red" data-scramble>02 · Diseño editorial · Afiches</p>
           <h3 id="t-afiches" class="work__title">Afiches <em>&amp; <span class="hl">editorial</span></em></h3>
         </header>
+        <p class="hint">Tocá una pieza para verla en grande.</p>
         <ul class="posters">
-          <li><figure><img src="assets/img/afiche-ripcurl-640.webp" srcset="assets/img/afiche-ripcurl-640.webp 640w, assets/img/afiche-ripcurl-1280.webp 1280w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Afiche Rip Curl con un surfista en una ola y tipografía manuscrita" width="640" height="828" loading="lazy" decoding="async"><figcaption class="mono">Rip Curl</figcaption></figure></li>
-          <li><figure><img src="assets/img/afiche-lamashin-1-640.webp" srcset="assets/img/afiche-lamashin-1-640.webp 640w, assets/img/afiche-lamashin-1-1280.webp 1280w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Afiche La Mashin con un Ferrari rojo sobre un campo verde" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">La Mashin</figcaption></figure></li>
-          <li><figure><img src="assets/img/afiche-goodwood-640.webp" srcset="assets/img/afiche-goodwood-640.webp 640w, assets/img/afiche-goodwood-1280.webp 1280w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Afiche Goodwood: tipografía gigante en blanco y autos antiguos sobre una curva blanca, fondo bordó" width="640" height="800" loading="lazy" decoding="async"><figcaption class="mono">Goodwood</figcaption></figure></li>
-          <li><figure><img src="assets/img/afiche-cantwait-640.webp" srcset="assets/img/afiche-cantwait-640.webp 640w, assets/img/afiche-cantwait-1080.webp 1080w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Afiche tipográfico I can't wait en blanco y negro con trazos a mano" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">I can't wait</figcaption></figure></li>
-          <li><figure><img src="assets/img/afiche-lamashin-2-640.webp" srcset="assets/img/afiche-lamashin-2-640.webp 640w, assets/img/afiche-lamashin-2-1280.webp 1280w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Afiche La Mashin en San Isidro, evento automovilístico de Ferrari" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">La Mashin San Isidro</figcaption></figure></li>
-          <li><figure><img src="assets/img/afiche-beware-640.webp" srcset="assets/img/afiche-beware-640.webp 640w, assets/img/afiche-beware-1280.webp 1280w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Afiche Beware the Batman con el Batmobile, tipografía superpuesta y recuadros de imagen" width="640" height="793" loading="lazy" decoding="async"><figcaption class="mono">Beware the Batman</figcaption></figure></li>
-          <li><figure><img src="assets/img/afiche-batmagazine-640.webp" srcset="assets/img/afiche-batmagazine-640.webp 640w, assets/img/afiche-batmagazine-1080.webp 1080w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Página editorial The Batman en blanco y negro con tipografía condensada y texturas de papel" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">Batmagazine</figcaption></figure></li>
-          <li><figure><img src="assets/img/afiche-hyundai-640.webp" srcset="assets/img/afiche-hyundai-640.webp 640w, assets/img/afiche-hyundai-1280.webp 1280w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Afiche Unseen con el concept car Hyundai Vision 74 sobre un cielo celeste" width="640" height="853" loading="lazy" decoding="async"><figcaption class="mono">Hyundai Vision 74</figcaption></figure></li>
-          <li><figure><img src="assets/img/afiche-thebatman-640.webp" srcset="assets/img/afiche-thebatman-640.webp 640w, assets/img/afiche-thebatman-1280.webp 1280w" sizes="(min-width:1000px) 424px, (min-width:520px) 46vw, 92vw" alt="Afiche The Batman: perfil de Batman sobre fondo rojo, con personajes, el Batmobile y un patrullero dentro de la silueta" width="640" height="800" loading="lazy" decoding="async"><figcaption class="mono">The Batman</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-ripcurl-1280.webp"><img src="assets/img/afiche-ripcurl-640.webp" srcset="assets/img/afiche-ripcurl-640.webp 640w, assets/img/afiche-ripcurl-1280.webp 1280w" sizes="(min-width:1000px) 424px, 46vw" alt="Afiche Rip Curl con un surfista en una ola y tipografía manuscrita" width="640" height="828" loading="lazy" decoding="async"></a><figcaption class="mono">Rip Curl</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-lamashin-1-1280.webp"><img src="assets/img/afiche-lamashin-1-640.webp" srcset="assets/img/afiche-lamashin-1-640.webp 640w, assets/img/afiche-lamashin-1-1280.webp 1280w" sizes="(min-width:1000px) 424px, 46vw" alt="Afiche La Mashin con un Ferrari rojo sobre un campo verde" width="640" height="853" loading="lazy" decoding="async"></a><figcaption class="mono">La Mashin</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-goodwood-1280.webp"><img src="assets/img/afiche-goodwood-640.webp" srcset="assets/img/afiche-goodwood-640.webp 640w, assets/img/afiche-goodwood-1280.webp 1280w" sizes="(min-width:1000px) 424px, 46vw" alt="Afiche Goodwood: tipografía gigante en blanco y autos antiguos sobre una curva blanca, fondo bordó" width="640" height="800" loading="lazy" decoding="async"></a><figcaption class="mono">Goodwood</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-cantwait-1080.webp"><img src="assets/img/afiche-cantwait-640.webp" srcset="assets/img/afiche-cantwait-640.webp 640w, assets/img/afiche-cantwait-1080.webp 1080w" sizes="(min-width:1000px) 424px, 46vw" alt="Afiche tipográfico I can't wait en blanco y negro con trazos a mano" width="640" height="853" loading="lazy" decoding="async"></a><figcaption class="mono">I can't wait</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-lamashin-2-1280.webp"><img src="assets/img/afiche-lamashin-2-640.webp" srcset="assets/img/afiche-lamashin-2-640.webp 640w, assets/img/afiche-lamashin-2-1280.webp 1280w" sizes="(min-width:1000px) 424px, 46vw" alt="Afiche La Mashin en San Isidro, evento automovilístico de Ferrari" width="640" height="853" loading="lazy" decoding="async"></a><figcaption class="mono">La Mashin San Isidro</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-beware-1280.webp"><img src="assets/img/afiche-beware-640.webp" srcset="assets/img/afiche-beware-640.webp 640w, assets/img/afiche-beware-1280.webp 1280w" sizes="(min-width:1000px) 424px, 46vw" alt="Afiche Beware the Batman con el Batmobile, tipografía superpuesta y recuadros de imagen" width="640" height="793" loading="lazy" decoding="async"></a><figcaption class="mono">Beware the Batman</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-batmagazine-1080.webp"><img src="assets/img/afiche-batmagazine-640.webp" srcset="assets/img/afiche-batmagazine-640.webp 640w, assets/img/afiche-batmagazine-1080.webp 1080w" sizes="(min-width:1000px) 424px, 46vw" alt="Página editorial The Batman en blanco y negro con tipografía condensada y texturas de papel" width="640" height="853" loading="lazy" decoding="async"></a><figcaption class="mono">Batmagazine</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-hyundai-1280.webp"><img src="assets/img/afiche-hyundai-640.webp" srcset="assets/img/afiche-hyundai-640.webp 640w, assets/img/afiche-hyundai-1280.webp 1280w" sizes="(min-width:1000px) 424px, 46vw" alt="Afiche Unseen con el concept car Hyundai Vision 74 sobre un cielo celeste" width="640" height="853" loading="lazy" decoding="async"></a><figcaption class="mono">Hyundai Vision 74</figcaption></figure></li>
+          <li><figure><a class="zoom" href="assets/img/afiche-thebatman-1280.webp"><img src="assets/img/afiche-thebatman-640.webp" srcset="assets/img/afiche-thebatman-640.webp 640w, assets/img/afiche-thebatman-1280.webp 1280w" sizes="(min-width:1000px) 424px, 46vw" alt="Afiche The Batman: perfil de Batman sobre fondo rojo, con personajes, el Batmobile y un patrullero dentro de la silueta" width="640" height="800" loading="lazy" decoding="async"></a><figcaption class="mono">The Batman</figcaption></figure></li>
         </ul>
         <div class="work__body">
           <p class="work__desc">Selección de afiches y piezas editoriales: jerarquía tipográfica, composición, fotomontaje y tratamiento de imagen, resueltos en Photoshop, Illustrator e InDesign.</p>
@@ -138,10 +144,10 @@
             <h4 class="sub" id="t-revista">Anomalías radicales</h4>
             <p>Doble página de revista sobre el Hyundai Vision 74.</p>
           </div>
-          <div class="piece__img"><img src="assets/img/revista-960.webp" srcset="assets/img/revista-960.webp 960w, assets/img/revista-1800.webp 1800w" sizes="(min-width:1360px) 680px, (min-width:821px) 52vw, 94vw" alt="Revista abierta en la doble página Anomalías radicales, sobre el Hyundai Vision 74" width="960" height="863" loading="lazy" decoding="async"></div>
+          <div class="piece__img"><a class="zoom" href="assets/img/revista-1800.webp"><img src="assets/img/revista-960.webp" srcset="assets/img/revista-960.webp 960w, assets/img/revista-1800.webp 1800w" sizes="(min-width:1360px) 680px, (min-width:821px) 52vw, 94vw" alt="Revista abierta en la doble página Anomalías radicales, sobre el Hyundai Vision 74" width="960" height="863" loading="lazy" decoding="async"></a></div>
         </section>
         <section class="piece" aria-labelledby="t-nur">
-          <div class="piece__img"><img src="assets/img/afiche-nurburgring-640.webp" srcset="assets/img/afiche-nurburgring-640.webp 640w, assets/img/afiche-nurburgring-1080.webp 1080w" sizes="(min-width:900px) 560px, 94vw" alt="Afiche Nürburgring 24hs, The Green Hell: un auto de carrera con humo delante del circuito al atardecer, banderas, helicóptero y lluvia" width="640" height="800" loading="lazy" decoding="async"></div>
+          <div class="piece__img"><a class="zoom" href="assets/img/afiche-nurburgring-1080.webp"><img src="assets/img/afiche-nurburgring-640.webp" srcset="assets/img/afiche-nurburgring-640.webp 640w, assets/img/afiche-nurburgring-1080.webp 1080w" sizes="(min-width:900px) 560px, 94vw" alt="Afiche Nürburgring 24hs, The Green Hell: un auto de carrera con humo delante del circuito al atardecer, banderas, helicóptero y lluvia" width="640" height="800" loading="lazy" decoding="async"></a></div>
           <div class="piece__txt">
             <p class="mono red" data-scramble>Tratamiento de imagen</p>
             <h4 class="sub" id="t-nur">Nürburgring 24 horas</h4>
@@ -157,9 +163,9 @@
             <p><strong>Cómo está hecho.</strong> Trabajo hecho con Adobe Illustrator en el que apliqué tecnología del diseño: conocimientos de tintas y ajustes para impresión profesional, en un archivo bien armado para folletería.</p>
           </div>
           <ul class="folleto">
-            <li><img src="assets/img/folleto-tapa-800.webp" srcset="assets/img/folleto-tapa-800.webp 800w, assets/img/folleto-tapa-1800.webp 1800w" sizes="(min-width:1360px) 1296px, 94vw" alt="Tapa del folleto Ahora_si_ultimo.zip, cerrado y entreabierto, con un ojo en primer plano y barras de color CMYK" width="800" height="540" loading="lazy" decoding="async"></li>
-            <li><img src="assets/img/folleto-interior-800.webp" srcset="assets/img/folleto-interior-800.webp 800w, assets/img/folleto-interior-1240.webp 1240w" sizes="(min-width:640px) 47vw, 94vw" alt="Interior del tríptico: base del archivo, teoría del color, vector y mapa de bits, resolución, soportes y sistemas de impresión" width="800" height="645" loading="lazy" decoding="async"></li>
-            <li><img src="assets/img/folleto-exterior-800.webp" srcset="assets/img/folleto-exterior-800.webp 800w, assets/img/folleto-exterior-1240.webp 1240w" sizes="(min-width:640px) 47vw, 94vw" alt="Exterior del tríptico: tipografías, una tinta y negros, terminaciones, revisión de exportación y tapa" width="800" height="645" loading="lazy" decoding="async"></li>
+            <li><a class="zoom" href="assets/img/folleto-tapa-1800.webp"><img src="assets/img/folleto-tapa-800.webp" srcset="assets/img/folleto-tapa-800.webp 800w, assets/img/folleto-tapa-1800.webp 1800w" sizes="(min-width:1360px) 1296px, 94vw" alt="Tapa del folleto Ahora_si_ultimo.zip, cerrado y entreabierto, con un ojo en primer plano y barras de color CMYK" width="800" height="540" loading="lazy" decoding="async"></a></li>
+            <li><a class="zoom" href="assets/img/folleto-interior-1240.webp"><img src="assets/img/folleto-interior-800.webp" srcset="assets/img/folleto-interior-800.webp 800w, assets/img/folleto-interior-1240.webp 1240w" sizes="(min-width:640px) 47vw, 94vw" alt="Interior del tríptico: base del archivo, teoría del color, vector y mapa de bits, resolución, soportes y sistemas de impresión" width="800" height="645" loading="lazy" decoding="async"></a></li>
+            <li><a class="zoom" href="assets/img/folleto-exterior-1240.webp"><img src="assets/img/folleto-exterior-800.webp" srcset="assets/img/folleto-exterior-800.webp 800w, assets/img/folleto-exterior-1240.webp 1240w" sizes="(min-width:640px) 47vw, 94vw" alt="Exterior del tríptico: tipografías, una tinta y negros, terminaciones, revisión de exportación y tapa" width="800" height="645" loading="lazy" decoding="async"></a></li>
           </ul>
         </section>
         <dl class="meta">
@@ -204,11 +210,11 @@
           <h3 id="t-3d" class="work__title">Modelado <span class="hl">3D.</span></h3>
         </header>
         <ul class="renders">
-          <li class="renders__main"><img src="assets/img/render-1-960.webp" srcset="assets/img/render-1-960.webp 960w, assets/img/render-1-1920.webp 1920w" sizes="(min-width:1360px) 1296px, 94vw" alt="Render de la cámara Reto de triple lente rodeada de discos rojos" width="960" height="540" loading="lazy" decoding="async"></li>
-          <li><img src="assets/img/render-2-960.webp" srcset="assets/img/render-2-960.webp 960w, assets/img/render-2-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render en primer plano y en ángulo de la cámara Reto" width="960" height="540" loading="lazy" decoding="async"></li>
-          <li><img src="assets/img/render-3-960.webp" srcset="assets/img/render-3-960.webp 960w, assets/img/render-3-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render de dos cámaras Reto en diagonal" width="960" height="540" loading="lazy" decoding="async"></li>
-          <li><img src="assets/img/render-4-960.webp" srcset="assets/img/render-4-960.webp 960w, assets/img/render-4-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render de la cámara Reto en tres cuartos sobre un pedestal" width="960" height="540" loading="lazy" decoding="async"></li>
-          <li><img src="assets/img/render-5-960.webp" srcset="assets/img/render-5-960.webp 960w, assets/img/render-5-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render frontal en primer plano de la cámara Reto y sus lentes" width="960" height="540" loading="lazy" decoding="async"></li>
+          <li class="renders__main"><a class="zoom" href="assets/img/render-1-1920.webp"><img src="assets/img/render-1-960.webp" srcset="assets/img/render-1-960.webp 960w, assets/img/render-1-1920.webp 1920w" sizes="(min-width:1360px) 1296px, 94vw" alt="Render de la cámara Reto de triple lente rodeada de discos rojos" width="960" height="540" loading="lazy" decoding="async"></a></li>
+          <li><a class="zoom" href="assets/img/render-2-1920.webp"><img src="assets/img/render-2-960.webp" srcset="assets/img/render-2-960.webp 960w, assets/img/render-2-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render en primer plano y en ángulo de la cámara Reto" width="960" height="540" loading="lazy" decoding="async"></a></li>
+          <li><a class="zoom" href="assets/img/render-3-1920.webp"><img src="assets/img/render-3-960.webp" srcset="assets/img/render-3-960.webp 960w, assets/img/render-3-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render de dos cámaras Reto en diagonal" width="960" height="540" loading="lazy" decoding="async"></a></li>
+          <li><a class="zoom" href="assets/img/render-4-1920.webp"><img src="assets/img/render-4-960.webp" srcset="assets/img/render-4-960.webp 960w, assets/img/render-4-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render de la cámara Reto en tres cuartos sobre un pedestal" width="960" height="540" loading="lazy" decoding="async"></a></li>
+          <li><a class="zoom" href="assets/img/render-5-1920.webp"><img src="assets/img/render-5-960.webp" srcset="assets/img/render-5-960.webp 960w, assets/img/render-5-1920.webp 1920w" sizes="(min-width:640px) 47vw, 94vw" alt="Render frontal en primer plano de la cámara Reto y sus lentes" width="960" height="540" loading="lazy" decoding="async"></a></li>
         </ul>
         <div class="work__body">
           <p class="work__desc">Modelado, materiales e iluminación de una cámara de triple lente con flash incorporado, presentada en una escena de producto.</p>
@@ -242,7 +248,7 @@
           </ul>
         </div>
         <div class="skills">
-          <h3 class="skills__h">Habilidades</h3>
+          <h3 class="skills__h">Programas</h3>
           <ul class="apps">
             <li><img src="assets/img/logos/ps.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">Photoshop</span></li>
             <li><img src="assets/img/logos/ai.svg" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="mono">Illustrator</span></li>
@@ -269,73 +275,51 @@
 
       <div class="sheets">
         <section class="sheet" aria-labelledby="t-planes">
-          <div class="sheet__top mono muted"><span data-scramble>Sistema informativo / planes</span><span>Hoja 01 de 02</span></div>
           <h3 class="si-h" id="t-planes">Resultados con criterio, <em>del brief a la entrega.</em></h3>
           <p class="si-lead">Trabajo de forma directa y a distancia. Antes de diseñar entiendo qué necesitás, a quién le habla tu marca o tu pieza y dónde va a vivir. Desde ahí propongo, exploro y refino hasta entregarte archivos listos para usar y organizados.</p>
-          <p class="si-hint mono muted">Tres alcances, del más puntual al más completo. Abrí cada uno para ver qué incluye. Cada presupuesto se cotiza según el proyecto.</p>
+          <p class="si-hint">Tres alcances, del más puntual al más completo. Cada presupuesto se cotiza según el proyecto.</p>
 
           <div class="plans">
             <article class="plan" data-density=".45">
-              <h4 class="plan__h"><button class="plan__btn" type="button" id="plan-1-btn" aria-expanded="false" aria-controls="plan-1">
-                <span class="plan__top"><span class="mono muted">Plan 01</span><span class="plan__tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
-                <span class="plan__name">Pieza puntual</span>
-                <span class="plan__price"><b>A cotizar</b></span>
-                <span class="plan__hook">Una pieza, <em>bien resuelta.</em></span>
-                <canvas class="plan__ascii" aria-hidden="true"></canvas>
-              </button></h4>
-              <div class="plan__panel" id="plan-1" role="group" aria-labelledby="plan-1-btn"><div><div class="plan__body">
-                <p>Un afiche, una portada, una pieza editorial o un video corto. Brief inicial, propuesta y entrega de los archivos listos para imprimir o publicar.</p>
-                <dl class="terms">
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>50 %</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>50 %</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>20 %</dd></div>
-                </dl>
-              </div></div></div>
+              <p class="mono muted">Plan 01</p>
+              <h4 class="plan__name">Pieza puntual</h4>
+              <p class="plan__price"><b>A cotizar</b></p>
+              <p class="plan__hook">Una pieza, <em>bien resuelta.</em></p>
+              <p class="plan__desc">Un afiche, una portada, una pieza editorial o un video corto. Brief inicial, propuesta y entrega de los archivos listos para imprimir o publicar.</p>
+              <canvas class="plan__ascii" aria-hidden="true"></canvas>
+              <a class="btn btn--ghost plan__cta" href="https://wa.me/5491123165367?text=Hola%20Lucio%2C%20vi%20tu%20portfolio%20y%20quiero%20consultarte%20por%20el%20plan%20%22Pieza%20puntual%22." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span class="sr">sobre Pieza puntual (se abre en una pestaña nueva)</span></a>
             </article>
 
             <article class="plan" data-density=".75">
-              <h4 class="plan__h"><button class="plan__btn" type="button" id="plan-2-btn" aria-expanded="false" aria-controls="plan-2">
-                <span class="plan__top"><span class="mono muted">Plan 02</span><span class="plan__tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
-                <span class="plan__name">Proyecto</span>
-                <span class="plan__price"><b>A cotizar</b></span>
-                <span class="plan__hook">Una línea gráfica <em>completa.</em></span>
-                <canvas class="plan__ascii" aria-hidden="true"></canvas>
-              </button></h4>
-              <div class="plan__panel" id="plan-2" role="group" aria-labelledby="plan-2-btn"><div><div class="plan__body">
-                <p>Identidad visual, una serie de piezas, motion graphics o un modelado 3D de producto. Cuestionario, llamadas y entrega con archivos fuente ordenados.</p>
-                <dl class="terms">
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>50 %</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>50 %</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>20 %</dd></div>
-                </dl>
-              </div></div></div>
+              <p class="mono muted">Plan 02</p>
+              <h4 class="plan__name">Proyecto</h4>
+              <p class="plan__price"><b>A cotizar</b></p>
+              <p class="plan__hook">Una línea gráfica <em>completa.</em></p>
+              <p class="plan__desc">Identidad visual, una serie de piezas, motion graphics o un modelado 3D de producto. Cuestionario, llamadas y entrega con archivos fuente ordenados.</p>
+              <canvas class="plan__ascii" aria-hidden="true"></canvas>
+              <a class="btn btn--ghost plan__cta" href="https://wa.me/5491123165367?text=Hola%20Lucio%2C%20vi%20tu%20portfolio%20y%20quiero%20consultarte%20por%20el%20plan%20%22Proyecto%22." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span class="sr">sobre Proyecto (se abre en una pestaña nueva)</span></a>
             </article>
 
             <article class="plan" data-density="1.15">
-              <h4 class="plan__h"><button class="plan__btn" type="button" id="plan-3-btn" aria-expanded="false" aria-controls="plan-3">
-                <span class="plan__top"><span class="mono muted">Plan 03</span><span class="plan__tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
-                <span class="plan__name">A medida</span>
-                <span class="plan__price"><b>A cotizar</b></span>
-                <span class="plan__hook">De la idea <em>a la entrega.</em></span>
-                <canvas class="plan__ascii" aria-hidden="true"></canvas>
-              </button></h4>
-              <div class="plan__panel" id="plan-3" role="group" aria-labelledby="plan-3-btn"><div><div class="plan__body">
-                <p>Marca, aplicaciones, motion y web en un mismo proyecto, con acompañamiento de principio a fin y libertad para explorar el concepto a fondo.</p>
-                <dl class="terms">
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>50 %</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>50 %</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
-                  <div><dt><svg class="ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>20 %</dd></div>
-                </dl>
-              </div></div></div>
+              <p class="mono muted">Plan 03</p>
+              <h4 class="plan__name">A medida</h4>
+              <p class="plan__price"><b>A cotizar</b></p>
+              <p class="plan__hook">De la idea <em>a la entrega.</em></p>
+              <p class="plan__desc">Marca, aplicaciones, motion y web en un mismo proyecto, con acompañamiento de principio a fin y libertad para explorar el concepto a fondo.</p>
+              <canvas class="plan__ascii" aria-hidden="true"></canvas>
+              <a class="btn btn--ghost plan__cta" href="https://wa.me/5491123165367?text=Hola%20Lucio%2C%20vi%20tu%20portfolio%20y%20quiero%20consultarte%20por%20el%20plan%20%22A%20medida%22." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span class="sr">sobre A medida (se abre en una pestaña nueva)</span></a>
             </article>
           </div>
+          <h4 class="terms__h">Condiciones, iguales para los tres</h4>
+          <dl class="terms">
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>50 %</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>50 %</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>20 %</dd></div>
+          </dl>
         </section>
 
         <section class="sheet" aria-labelledby="t-datos">
-          <div class="sheet__top mono muted"><span data-scramble>Sistema informativo / datos</span><span>Hoja 02 de 02</span></div>
           <h3 class="si-h" id="t-datos">Modalidad y <em>formas de pago.</em></h3>
           <div class="practical">
             <div>

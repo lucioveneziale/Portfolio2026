@@ -4,16 +4,28 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nav = document.getElementById("nav");
 
+  /* menú de pantallas chicas: se cierra al elegir una sección */
+  var menu = document.getElementById("menu");
+  menu.addEventListener("click", function (e) {
+    if (e.target.closest("a") && menu.hidePopover && menu.matches(":popover-open")) menu.hidePopover();
+  });
+
   /* cabecera sólida al bajar + enlace activo (aria-current) */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".nav__list a"));
-  var secs = links.map(function (a) { return document.getElementById(a.getAttribute("data-sec")); });
+  function track(sel, first) {
+    var links = Array.prototype.slice.call(document.querySelectorAll(sel));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute("data-sec")); });
+    return function () {
+      var y = window.innerHeight * 0.35, cur = first ? links[0] : null;
+      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) cur = links[i]; });
+      links.forEach(function (l) {
+        if (l === cur) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current");
+      });
+    };
+  }
+  var markSection = track(".nav__list a", true), markWork = track(".work-index a", false);
   function onScroll() {
     nav.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.5);
-    var y = window.innerHeight * 0.35, cur = links[0];
-    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) cur = links[i]; });
-    links.forEach(function (l) {
-      if (l === cur) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current");
-    });
+    markSection(); markWork();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
