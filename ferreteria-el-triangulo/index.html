@@ -8,19 +8,20 @@
 <!-- connect-src 'none': la página no puede mandar los precios a ningún lado -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#262624">
+<meta name="theme-color" content="#ffc60a">
 <title>Ferretería El Triángulo</title>
-<link rel="icon" href="icono.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="icon" href="icono.svg?v=3" type="image/svg+xml">
+<link rel="preload" href="montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
-<header class="ancho">
-  <div class="marca"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 5 28.5 26.5h-25z" fill="none" stroke="#d97757" stroke-width="4" stroke-linejoin="round"/></svg>Ferretería El Triángulo</div>
+<header><div class="ancho barra">
+  <div class="marca"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 4 29.5 27.5h-27z" fill="#141414" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M16 14.5 21.5 24h-11z" fill="#ffc60a"/></svg>Ferretería El Triángulo</div>
   <nav aria-label="Secciones">
     <button type="button" id="ir-buscar">Buscar</button>
     <button type="button" id="ir-listas">Archivos <span id="cant-listas"></span></button>
   </nav>
-</header>
+</div></header>
 
 <main class="ancho">
   <noscript><p class="aviso error">Esta página necesita JavaScript activado.</p></noscript>
