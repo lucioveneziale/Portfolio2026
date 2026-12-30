@@ -16,6 +16,7 @@ js/plans.js   servicios: trama ASCII de las tarjetas de planes (adaptada de Kose
 js/ui.js      cabecera, menú, secciones desplegables, enlaces activos, textos que se codifican
 js/visor.js   amplía afiches, folletos y renders (sin JavaScript, el enlace abre la imagen grande)
 js/cine.js    piezas en 3D con el scroll: rulo en Afiches y banda horizontal en Motion (idea de Codrops, licencia MIT)
+js/fluido.js  scroll con inercia corta y desenfoque leve según la velocidad (solo con mouse)
 js/motion.js  títulos que se escriben y piezas que aparecen al hacer scroll
 kosei/        pedazos del sitio de Kosei que se ven funcionando en Trabajos (código tomado de ese sitio)
 assets/img    imágenes en WebP (sin EXIF)
