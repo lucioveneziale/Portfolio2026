@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<!-- connect-src 'none': la página no puede mandar los precios a ningún lado -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1e3a5f">
+<title>Ferretería El Triángulo</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body>
+<header>
+  <div class="ancho barra">
+    <h1><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 3 30 28H2z" fill="#fbbf24"/><path d="M16 13l6 11H10z" fill="#1e3a5f"/></svg>Ferretería El Triángulo</h1>
+    <nav aria-label="Secciones">
+      <button type="button" id="ir-buscar">Buscar</button>
+      <button type="button" id="ir-listas">Mis listas <span id="cant-listas"></span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="ancho">
+  <noscript><p class="aviso error">Esta página necesita JavaScript activado.</p></noscript>
+
+  <section id="vista-buscar" hidden>
+    <div class="buscador">
+      <label for="q">¿Qué producto buscás?</label>
+      <div class="campo">
+        <input id="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Ejemplo: caño 1/2">
+        <button type="button" id="limpiar" hidden>Borrar</button>
+      </div>
+    </div>
+    <p id="resumen" role="status"></p>
+    <ul id="resultados"></ul>
+    <button type="button" id="mas" class="boton claro" hidden>Ver más resultados</button>
+  </section>
+
+  <section id="vista-listas" hidden>
+    <h2>Mis listas de precios</h2>
+    <div id="zona">
+      <p class="grande">Soltá acá tus Excel</p>
+      <p>Podés soltar todos juntos</p>
+      <button type="button" id="elegir" class="boton">Elegir archivos</button>
+      <input id="archivos" type="file" multiple hidden accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods">
+    </div>
+    <div id="avisos" role="status"></div>
+    <ul id="listas"></ul>
+    <p class="nota">Las listas quedan guardadas solamente en este equipo. No se suben a internet.</p>
+  </section>
+</main>
+
+<div id="soltar" hidden>Soltá los Excel para cargarlos</div>
+
+<script src="comun.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
