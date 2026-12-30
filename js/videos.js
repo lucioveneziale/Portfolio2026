@@ -8,7 +8,8 @@
   var clips = Array.prototype.slice.call(list.querySelectorAll("video"));
   var SOUND = "M2 6h3l4-3.5v11L5 10H2zM11 5.2a4 4 0 0 1 0 5.6M12.8 3a7 7 0 0 1 0 10", PLAY = "M4 2.5v11l9-5.5z";
   // con movimiento reducido o ahorro de datos, las vistas previas arrancan en pausa
-  var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var paused = calm ||
     !!(navigator.connection && navigator.connection.saveData);
   var active = null, flying = false; // flying: los videos giran en el rulo de js/cine.js
 
@@ -39,7 +40,9 @@
     c.v.pause(); c.v.src = c.full; c.v.loop = false; c.v.muted = false; c.v.controls = true;
     c.box.classList.add("is-on"); c.btn.hidden = true;
     play(c.v); c.v.focus({ preventScroll: true });
-    c.box.scrollIntoView({ block: "center" }); // al reproducirse crece a todo el ancho
+    c.box.style.transform = "";
+    // al reproducirse crece: se centra cuando terminó
+    setTimeout(function () { if (active === c) c.box.scrollIntoView({ block: "center", inline: "center" }); }, 420);
   }
 
   var items = clips.map(function (v) {
@@ -66,7 +69,32 @@
     paused = !paused; label();
     items.forEach(function (c) { if (c === active) return; if (paused) c.v.pause(); else preview(c); });
   });
-  label(); bar.appendChild(note); bar.appendChild(toggle); list.parentNode.insertBefore(bar, list);
+  label();
+
+  /* la tira se mueve con botones y arrastrando con el mouse; con el dedo o el teclado ya lo hace el navegador */
+  var tools = document.createElement("div"); tools.className = "clips__tools";
+  [["←", "Videos anteriores", -1], ["→", "Videos siguientes", 1]].forEach(function (d) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.textContent = d[0]; b.setAttribute("aria-label", d[1]);
+    b.addEventListener("click", function () { list.scrollBy({ left: d[2] * (list.children[0].offsetWidth + 14), behavior: calm ? "auto" : "smooth" }); });
+    tools.appendChild(b);
+  });
+  tools.appendChild(toggle);
+  var from = null, moved = false;
+  list.addEventListener("pointerdown", function (e) {
+    moved = false;
+    if (e.pointerType === "mouse" && e.button === 0 && !e.target.closest(".clip__box.is-on, summary")) from = { x: e.clientX, left: list.scrollLeft };
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!from) return;
+    if (!moved && Math.abs(e.clientX - from.x) > 6) { moved = true; list.classList.add("is-drag"); }
+    if (moved) list.scrollLeft = from.left - (e.clientX - from.x);
+  });
+  function drop() { from = null; list.classList.remove("is-drag"); }
+  window.addEventListener("pointerup", drop); window.addEventListener("pointercancel", drop);
+  list.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); // arrastrar no abre el video
+
+  bar.appendChild(note); bar.appendChild(tools); list.parentNode.insertBefore(bar, list);
 
   list.addEventListener("rulo", function (e) {
     flying = e.detail;

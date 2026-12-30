@@ -2,7 +2,7 @@
 
 Sitio estático: HTML + CSS + JavaScript externos, sin dependencias, sin servidor y sin recolección de datos.
 
-Kosei, Modelado 3D, Sobre mí y Servicios son `<details>`: se abren y cierran sin JavaScript. Afiches y Motion están siempre abiertos.
+Kosei, Tratamiento de imagen, Folleto, Modelado 3D, Sobre mí y Servicios son `<details>`: se abren y cierran sin JavaScript. Afiches y Motion están siempre abiertos.
 
 ## Estructura
 ```
@@ -15,7 +15,7 @@ js/videos.js  vistas previas mudas en loop; el video completo con sonido se carg
 js/plans.js   servicios: trama ASCII de las tarjetas de planes (adaptada de Kosei)
 js/ui.js      cabecera, menú, secciones desplegables, enlaces activos, textos que se codifican
 js/visor.js   amplía afiches, folletos y renders (sin JavaScript, el enlace abre la imagen grande)
-js/cine.js    rulo 3D de Afiches y Motion: las piezas entran girando y se acomodan en la grilla (idea de Codrops, licencia MIT)
+js/cine.js    piezas en 3D con el scroll: rulo en Afiches y banda horizontal en Motion (idea de Codrops, licencia MIT)
 js/motion.js  títulos que se escriben y piezas que aparecen al hacer scroll
 kosei/        pedazos del sitio de Kosei que se ven funcionando en Trabajos (código tomado de ese sitio)
 assets/img    imágenes en WebP (sin EXIF)
