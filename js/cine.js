@@ -1,172 +1,170 @@
 "use strict";
-/* Recorrido cinematográfico: las piezas forman un cilindro en 3D y el scroll mueve la cámara a su alrededor y adentro.
-   Adaptado a WebGL sin dependencias de "Cinematic 3D Scroll Experiences" (Joseph Santamaría para Codrops, licencia MIT):
+/* Rulo de piezas: entran girando desde la esquina superior izquierda, forman una espiral en 3D y,
+   al seguir bajando, cada una sigue su giro hasta caer en su lugar de la grilla.
+   Idea de "Cinematic 3D Scroll Experiences" (Joseph Santamaría para Codrops, licencia MIT):
    https://github.com/JosephASG/codrops-cinematic-scroll-animations
-   Uso: <div class="cine" data-from=".posters" data-rings="1"></div>, antes de la grilla de donde salen las piezas.
-   Sin JavaScript, sin WebGL o con movimiento reducido no aparece y queda solo la grilla. */
+   Uso: <div class="rulo" data-turns="1.3">…<ul>piezas</ul></div>
+   Sin JavaScript, sin WebGL o con movimiento reducido queda la grilla sola. */
 (function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window) || !window.WebGL2RenderingContext) return;
 
-  var VS = "attribute vec4 p;uniform mat4 m;uniform float a,y;varying vec2 t;" + // p: ángulo, altura, u, v
-    "uniform float r;void main(){t=p.zw;gl_Position=m*vec4(cos(p.x+a)*r,p.y+y,sin(p.x+a)*r,1.);}";
-  // por fuera del cilindro la imagen se vería espejada: se da vuelta según la cara
-  var FS = "precision mediump float;uniform sampler2D s;uniform vec4 c;varying vec2 t;" +
-    "void main(){gl_FragColor=c.a>0.?c:vec4(texture2D(s,vec2(gl_FrontFacing?t.x:1.-t.x,t.y)).rgb,1.);}";
-  var R = 2.5, GAP = 0.035, SEG = 12, TURNS = 1.6;
-  // recorrido de cámara del original: [duración, x, y, z]
-  var PATH = [[0, 0, 0, 8], [1, 0, 5, 5], [1.6, 1.5, 2, 2], [3.5, 0.5, 0, 0.8], [1, -6, -1, 8]];
-  var LEN = PATH.reduce(function (s, k) { return s + k[0]; }, 0);
+  /* unidades en píxeles: el plano z = 0 coincide con la página, por eso el aterrizaje es exacto */
+  var VS = "attribute vec2 p;uniform vec3 c,r;uniform vec2 s,v,o;uniform float b,d;varying vec2 t;" +
+    "void main(){t=p*o+.5;float a=p.x*s.x*b;vec3 q=b*s.x<.001?vec3(p.x*s.x,p.y*s.y,0.):vec3(sin(a)/b,p.y*s.y,(cos(a)-1.)/b);" +
+    "vec3 C=cos(r),S=sin(r);q=vec3(q.x*C.x+q.z*S.x,q.y,q.z*C.x-q.x*S.x);q=vec3(q.x,q.y*C.y-q.z*S.y,q.y*S.y+q.z*C.y);" +
+    "q=vec3(q.x*C.z-q.y*S.z,q.x*S.z+q.y*C.z,q.z)+c;float w=d-q.z;" +
+    "gl_Position=vec4(q.x*2.*d/v.x,-q.y*2.*d/v.y,(4.1*d*w-.8*d*d)/(3.9*d),w);}";
+  // de atrás la imagen se vería espejada: se da vuelta según la cara
+  var FS = "precision mediump float;uniform sampler2D i;uniform float l;varying vec2 t;" +
+    "void main(){gl_FragColor=vec4(texture2D(i,vec2(gl_FrontFacing?t.x:1.-t.x,t.y)).rgb*l,1.);}";
+  var SEG = 16, TAU = 2 * Math.PI;
 
-  function cameraAt(p) {
-    var t = p * LEN, i = 1;
-    while (i < PATH.length - 1 && t > PATH[i][0]) t -= PATH[i++][0];
-    var k = Math.min(1, t / PATH[i][0]), a = PATH[i - 1], b = PATH[i];
-    k = k * k * (3 - 2 * k);
-    return [1, 2, 3].map(function (n) { return a[n] + (b[n] - a[n]) * k; });
-  }
-  /* perspectiva × cámara mirando al centro */
-  function matrix(e, aspect) {
-    var f = 1 / Math.max(0.414, 0.315 / aspect), n = 0.1, far = 40; // en pantallas angostas abre el lente
-    var d = Math.hypot(e[0], e[1], e[2]), z = [e[0] / d, e[1] / d, e[2] / d];
-    var h = Math.hypot(z[0], z[2]), x = [z[2] / h, 0, -z[0] / h];
-    var y = [z[1] * x[2], z[2] * x[0] - z[0] * x[2], -z[1] * x[0]];
-    var A = (far + n) / (n - far), B = 2 * far * n / (n - far), out = [];
-    for (var i = 0; i < 3; i++) out.push(x[i] * f / aspect, y[i] * f, z[i] * A, -z[i]);
-    return out.concat([0, 0, -d * A + B, d]);
-  }
+  function mix(a, b, k) { return a + (b - a) * k; }
+  function clamp(x) { return Math.min(1, Math.max(0, x)); }
+  function ease(k) { return k * k * (3 - 2 * k); }
 
-  function build(track) {
-    var list = track.parentNode.querySelector(track.getAttribute("data-from"));
-    var rings = +track.getAttribute("data-rings") || 1;
-    var stage = document.createElement("div"), canvas = document.createElement("canvas");
-    var gl = canvas.getContext("webgl2", { antialias: true, alpha: true });
-    if (!gl) return;
-    var items = Array.prototype.map.call(list.children, function (li) {
-      var media = li.querySelector("img,video");
-      return { src: media.getAttribute("poster") || media.getAttribute("src"),
-        ratio: media.getAttribute("width") / media.getAttribute("height"),
-        name: li.querySelector("figcaption,.clip__t").textContent,
-        open: li.querySelector(".zoom,.clip__btn") };
-    });
+  function build(box) {
+    var list = box.querySelector("ul"), turns0 = +box.getAttribute("data-turns");
+    var canvas = document.createElement("canvas"), gl = canvas.getContext("webgl2", { antialias: true, alpha: true });
+    if (!gl) { stop(); return; }
+    canvas.className = "rulo__canvas"; canvas.setAttribute("aria-hidden", "true"); box.append(canvas);
+    function stop() { box.classList.remove("is-on"); space.get(box).remove(); canvas.remove(); }
 
-    /* escena: el botón con el nombre abre la pieza que está al frente. Para teclado y lector de pantalla está la grilla */
-    var label = document.createElement("button"), skip = document.createElement("button");
-    stage.className = "cine__stage";
-    label.className = "cine__name"; label.type = "button"; label.tabIndex = -1; label.setAttribute("aria-hidden", "true");
-    skip.className = "copy"; skip.type = "button"; skip.textContent = track.getAttribute("data-skip");
-    canvas.setAttribute("aria-hidden", "true");
-    stage.append(canvas, label, skip); track.append(stage); track.classList.add("is-on");
-
-    function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); }
     var prog = gl.createProgram(), U = {};
-    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
-    gl.bindAttribLocation(prog, 0, "p"); gl.linkProgram(prog); gl.useProgram(prog);
-    ["m", "a", "y", "r", "c"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-
-    /* cada pieza ocupa el ancho que pide su proporción: no se recorta ninguna */
-    var sum = items.reduce(function (s, it) { return s + it.ratio; }, 0);
-    var H = (2 * Math.PI - GAP * items.length) * R / sum, data = [], at = 0;
-    items.forEach(function (it) {
-      var w = it.ratio * H / R;
-      it.from = at; it.mid = at + w / 2; it.first = data.length / 4;
-      for (var i = 0; i <= SEG; i++) { var k = i / SEG; data.push(at + w * k, H / 2, k, 0, at + w * k, -H / 2, k, 1); }
-      at += w + GAP;
-    });
-    /* estelas: arcos finos que aparecen con la velocidad */
-    var arcs = [];
-    for (var j = 0; j < 12; j++) {
-      arcs.push({ first: data.length / 4, y: (j < 6 ? 1 : -1) * (H * rings / 2 + 0.15 + Math.random() * 0.5), k: 1.2 + Math.random() });
-      for (var q = 0; q <= 20; q++) data.push(j / 12 * 2 * Math.PI + 0.3 * q / 20, 0, 0, 0);
-    }
+    shader(gl.VERTEX_SHADER, VS); shader(gl.FRAGMENT_SHADER, FS);
+    gl.bindAttribLocation(prog, 0, "p"); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { stop(); return; }
+    gl.useProgram(prog);
+    ["c", "r", "s", "v", "o", "b", "d", "l"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    var data = [];
+    for (var i = 0; i <= SEG; i++) data.push(i / SEG - 0.5, -0.5, i / SEG - 0.5, 0.5);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.DEPTH_TEST);
 
-    var dirty = true;
-    items.forEach(function (it) {
-      var im = new Image();
-      im.onload = function () {
-        it.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, it.tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        dirty = true;
-      };
-      im.src = it.src;
+    var items = Array.prototype.map.call(list.children, function (li) {
+      var el = li.querySelector("img,video"), it = { li: li, el: el, k: 0, base: 0, time: -1 }, im = new Image();
+      el.loading = "eager"; // que ya esté lista cuando aterrice
+      it.video = el.tagName === "VIDEO";
+      im.onload = function () { upload(it, im, im.naturalWidth / im.naturalHeight); dirty = true; };
+      im.src = el.getAttribute("poster") || el.getAttribute("src");
+      return it;
     });
-
-    function progress() {
-      var t = track.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0;
-      return Math.min(1, Math.max(0, (top - t.top) / (t.height - stage.offsetHeight)));
+    function upload(it, src, ratio) {
+      if (it.video && src !== it.el && it.time >= 0) return; // el póster llegó después que el video
+      var isNew = !it.tex;
+      if (isNew) it.tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, it.tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      it.ratio = ratio;
+      if (!it.video) gl.generateMipmap(gl.TEXTURE_2D);
+      if (!isNew) return;
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, it.video ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     }
-    var cur = progress(), last = 0, visible = false, raf = 0, front = null, glow = 0, view = null, angle = 0;
+
+    var n = items.length, near = false, raf = 0, last = 0, dirty = true, pos = null, flying = false, tick = 0;
+
+    function fly(on) {
+      if (on === flying) return;
+      flying = on; canvas.classList.toggle("is-live", on);
+      list.dispatchEvent(new CustomEvent("rulo", { detail: on }));
+    }
 
     function frame(now) {
-      raf = visible ? requestAnimationFrame(frame) : 0;
-      var dt = Math.min(50, now - last), prev = cur; last = now;
-      cur += (progress() - cur) * (1 - Math.exp(-dt / 160)); // el scroll llega con inercia
-      var speed = Math.abs(cur - prev) / Math.max(1, dt);
-      glow += (Math.min(0.9, speed * 4000) - glow) * 0.15;
-      var w = Math.round(stage.clientWidth * Math.min(2, window.devicePixelRatio || 1));
-      var h = Math.round(stage.clientHeight * Math.min(2, window.devicePixelRatio || 1));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); dirty = true; }
-      if (!dirty && Math.abs(cur - prev) < 1e-6 && glow < 0.005) return; // quieto: no gasta batería
+      raf = 0;
+      if (!near) return;
+      raf = requestAnimationFrame(frame);
+      var dt = Math.min(50, now - last); last = now; tick++;
+      var W = canvas.clientWidth, H = canvas.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      var top = box.getBoundingClientRect().top / H, lift = 1 - Math.exp(-dt / 110); // el scroll llega con inercia
+      var before = pos; pos = pos === null ? top : mix(pos, top, lift);
+      var p = clamp((0.85 - pos) / 1.5), moving = before === null || Math.abs(pos - before) > 1e-5;
+
+      /* medidas de la espiral */
+      var small = W < 700, turns = turns0 * (small ? 1.35 : 1), R = W * (small ? 0.4 : 0.29);
+      var rects = items.map(function (it) { return it.el.getBoundingClientRect(); });
+      var avg = rects.reduce(function (s, r) { return s + r.width / r.height; }, 0) / n;
+      var h = (TAU * R * turns / n - 14) / avg, tall = h * (1 + 1.06 * turns * (n - 1) / n), fit = Math.min(1, H * 0.92 / tall);
+      R *= fit; h *= fit;
+      var pitch = 1.06 * h * turns / n, D = 1.5 * Math.max(H, W * 0.6), spin = (0.5 - pos) * 0.62 * TAU;
+      var listTop = rects[0].top, deep = rects[n - 1].top - listTop, soft = 1 - Math.min(0.45, 0.25 * H / Math.max(1, deep));
+
+      var busy = false, poses = items.map(function (it, i) {
+        var r = rects[i];
+        /* cuánto le falta para aterrizar, según por dónde va su lugar en la pantalla */
+        var goal = p < 0.05 ? 0 : clamp((1.02 - (listTop + (r.top - listTop) * soft) / H - r.left / W * 0.06) / 0.6);
+        it.k = before === null ? goal : mix(it.k, goal, lift);
+        if (Math.abs(it.k - goal) < 0.002) it.k = goal; else busy = true;
+        var k = ease(it.k);
+        it.li.classList.toggle("is-set", it.k === 1);
+
+        var q = clamp(p * (1 + 0.07 * (n - 1)) - 0.07 * i), e = ease(q), a = i / n * turns * TAU + spin;
+        var tx = mix(0.7, 0.16, e), tz = mix(-0.95, -0.14, e);
+        if (it.k === 0) it.base = Math.ceil(a / TAU) * TAU; // completa la vuelta que venía haciendo
+        /* centro de la pieza en la espiral */
+        var x = Math.sin(a) * R, y = (i - (n - 1) / 2) * pitch, z = Math.cos(a) * R, y2 = y * Math.cos(tx) - z * Math.sin(tx);
+        var z2 = y * Math.sin(tx) + z * Math.cos(tx), fall = clamp((1.02 - listTop / H) / 0.6);
+        var cx = mix(-R - W * 0.5, 0, Math.pow(e, 1.25));
+        var cy = mix(-H * 0.5 - h * 0.6, 0, Math.pow(e, 0.8)) + ease(fall) * H * 0.2, arc = Math.sin(k * Math.PI);
+        return {
+          it: it, k: k, on: q > 0 && it.k < 1 && it.tex,
+          c: [mix(x * Math.cos(tz) - y2 * Math.sin(tz) + cx, r.left + r.width / 2 - W / 2, k),
+            mix(x * Math.sin(tz) + y2 * Math.cos(tz) + cy, r.top + r.height / 2 - H / 2, k),
+            mix(z2 + mix(D * 0.12, -R, e), 0, k) + arc * D * 0.1],
+          r: [mix(a, it.base, k), tx * (1 - k), tz * (1 - k)],
+          s: [mix(h * r.width / r.height, r.width, k), mix(h, r.height, k)],
+          b: (1 - k) / R, l: mix(0.4 + 0.6 * (Math.cos(a) * 0.5 + 0.5), 1, k), ratio: r.width / r.height
+        };
+      });
+      var any = poses.some(function (o) { return o.on; });
+      fly(any);
+      if (!any && !dirty && !moving && !busy) return;
+
+      var live = false;
+      items.forEach(function (it, i) { // video en marcha: la mitad en cada cuadro
+        if (!it.video || !poses[i].on || it.el.readyState < 2 || it.el.paused) return;
+        live = true;
+        if (i % 2 === tick % 2 && it.el.currentTime !== it.time) {
+          it.time = it.el.currentTime; upload(it, it.el, it.el.videoWidth / it.el.videoHeight);
+        }
+      });
+      if (!dirty && !moving && !busy && !live) return; // quieto: no gasta batería
       dirty = false;
 
-      var eye = cameraAt(cur), spin = cur * TURNS * 2 * Math.PI + 0.5;
+      var w = Math.round(W * dpr), hh = Math.round(H * dpr);
+      if (canvas.width !== w || canvas.height !== hh) { canvas.width = w; canvas.height = hh; gl.viewport(0, 0, w, hh); }
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix4fv(U.m, false, matrix(eye, w / h));
-      gl.uniform1f(U.r, R); gl.uniform4f(U.c, 0, 0, 0, 0);
-      for (var n = 0; n < rings; n++) {
-        gl.uniform1f(U.a, n % 2 ? -spin : spin); // los anillos giran en sentidos opuestos
-        gl.uniform1f(U.y, ((rings - 1) / 2 - n) * (H + GAP * R));
-        items.forEach(function (it) {
-          if (!it.tex) return;
-          gl.bindTexture(gl.TEXTURE_2D, it.tex); gl.drawArrays(gl.TRIANGLE_STRIP, it.first, (SEG + 1) * 2);
-        });
-      }
-      gl.uniform1f(U.r, R + 0.8); gl.uniform4f(U.c, 0.93, 0.42, 0.5, Math.max(glow, 0.001));
-      arcs.forEach(function (s) {
-        gl.uniform1f(U.a, spin * s.k); gl.uniform1f(U.y, s.y); gl.drawArrays(gl.LINE_STRIP, s.first, 21);
+      gl.uniform2f(U.v, W, H); gl.uniform1f(U.d, D);
+      poses.forEach(function (o) {
+        if (!o.on) return;
+        var f = o.ratio / o.it.ratio; // mismo recorte que object-fit: cover
+        gl.uniform3fv(U.c, o.c); gl.uniform3fv(U.r, o.r); gl.uniform2fv(U.s, o.s);
+        gl.uniform2f(U.o, Math.min(1, f), Math.min(1, 1 / f)); gl.uniform1f(U.b, o.b); gl.uniform1f(U.l, o.l);
+        gl.bindTexture(gl.TEXTURE_2D, o.it.tex); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2);
       });
-
-      view = matrix(eye, w / h); angle = spin;
-      var best = pick(0, 0);
-      if (best !== front) { front = best; label.textContent = best.name; }
     }
 
-    /* la pieza que se ve más cerca de un punto de la pantalla (de -1 a 1): las de adelante tienen prioridad */
-    function pick(px, py) {
-      var best = null, min = 1e9;
-      for (var n = 0; n < rings; n++) items.forEach(function (it) {
-        var a = it.mid + (n % 2 ? -angle : angle), x = Math.cos(a) * R, z = Math.sin(a) * R;
-        var y = ((rings - 1) / 2 - n) * (H + GAP * R);
-        function clip(k) { return view[k] * x + view[4 + k] * y + view[8 + k] * z + view[12 + k]; }
-        var d = clip(3);
-        if (d <= 0) return;
-        var s = Math.hypot((clip(0) / d - px) * canvas.width / canvas.height, clip(1) / d - py) + 0.06 * d;
-        if (s < min) { min = s; best = it; }
-      });
-      return best || items[0];
-    }
-
-    label.addEventListener("click", function () { front.open.click(); });
-    canvas.addEventListener("click", function (e) {
-      if (view) pick(e.offsetX / canvas.clientWidth * 2 - 1, 1 - e.offsetY / canvas.clientHeight * 2).open.click();
-    });
-    skip.addEventListener("click", function () { list.scrollIntoView(); });
-    new IntersectionObserver(function (es) {
-      visible = es[es.length - 1].isIntersecting;
-      if (visible && !raf) { dirty = true; last = performance.now(); raf = requestAnimationFrame(frame); }
-    }).observe(stage);
+    canvas.addEventListener("webglcontextlost", function () { near = false; fly(false); io.disconnect(); stop(); });
+    window.addEventListener("resize", function () { dirty = true; });
+    var io = new IntersectionObserver(function (es) {
+      near = es[es.length - 1].isIntersecting;
+      if (near && !raf) { dirty = true; pos = null; last = performance.now(); raf = requestAnimationFrame(frame); }
+      if (!near) fly(false);
+    }, { rootMargin: "20% 0px" });
+    io.observe(box);
   }
 
-  /* se arma recién cuando se abre la sección y está por entrar en pantalla */
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); build(e.target.querySelector(".cine")); } });
-  }, { rootMargin: "50% 0px" });
-  Array.prototype.forEach.call(document.querySelectorAll(".cine"), function (t) { io.observe(t.parentNode); }); // el recorrido nace oculto: se mira su contenedor
+  /* el espacio se reserva al cargar, así nada se corre; lo pesado se arma al acercarse */
+  var space = new Map();
+  var start = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { start.unobserve(e.target); build(e.target); } });
+  }, { rootMargin: "80% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll(".rulo"), function (box) {
+    var s = document.createElement("div");
+    s.className = "rulo__space"; box.prepend(s); space.set(box, s); box.classList.add("is-on"); start.observe(box);
+  });
 })();

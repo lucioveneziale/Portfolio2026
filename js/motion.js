@@ -73,8 +73,8 @@
   });
 
   /* ---------- entradas al hacer scroll ---------- */
-  var RISE = ".live, .clip, .plan"; // solo piezas: el texto para leer está siempre visible
-  var WIPE = ".posters li, .piece__img, .folleto li, .renders li, .about__photo"; // imágenes: se descubren de abajo hacia arriba
+  var RISE = ".live, .plan"; // solo piezas: el texto para leer está siempre visible
+  var WIPE = ".piece__img, .folleto li, .renders li, .about__photo"; // imágenes: se descubren de abajo hacia arriba
 
   var ioIn = new IntersectionObserver(function (es) {
     var i = 0;

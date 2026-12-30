@@ -10,13 +10,19 @@
   // con movimiento reducido o ahorro de datos, las vistas previas arrancan en pausa
   var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     !!(navigator.connection && navigator.connection.saveData);
-  var active = null;
+  var active = null, flying = false; // flying: los videos giran en el rulo de js/cine.js
 
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 
   function preview(c) {
-    if (paused || !c.visible || c === active) return;
-    if (!c.loaded) { c.loaded = true; c.v.src = c.v.getAttribute("data-preview"); }
+    if (paused || !(c.visible || flying) || c === active) return;
+    if (!c.loaded) {
+      c.loaded = true; c.v.src = c.v.getAttribute("data-preview");
+      // cada uno arranca en un segundo al azar
+      c.v.addEventListener("loadedmetadata", function () {
+        if (c !== active && isFinite(c.v.duration)) c.v.currentTime = Math.random() * c.v.duration * 0.9;
+      }, { once: true });
+    }
     play(c.v);
   }
   /* vuelve de video completo a vista previa */
@@ -62,12 +68,17 @@
   });
   label(); bar.appendChild(note); bar.appendChild(toggle); list.parentNode.insertBefore(bar, list);
 
+  list.addEventListener("rulo", function (e) {
+    flying = e.detail;
+    items.forEach(function (c) { if (c === active) return; if (flying || c.visible) preview(c); else c.v.pause(); });
+  });
+
   if (!("IntersectionObserver" in window)) return;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var c = items[clips.indexOf(e.target)];
       c.visible = e.isIntersecting;
-      if (c.visible) preview(c); else c.v.pause();
+      if (c.visible) preview(c); else if (!flying) c.v.pause();
     });
   }, { threshold: 0.25 });
   clips.forEach(function (v) { io.observe(v); });
