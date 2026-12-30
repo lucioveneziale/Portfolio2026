@@ -1,7 +1,8 @@
 /* Lee un Excel en segundo plano (Web Worker) para que la página no se trabe.
    Cada distribuidor arma su lista distinto: acá se detecta qué columna es la
    descripción, el código y el precio. */
-importScripts('comun.js?v=1', 'xlsx.full.min.js?v=1');
+var EN_SEGUNDO_PLANO = typeof importScripts === 'function';
+if (EN_SEGUNDO_PLANO) importScripts('comun.js?v=2', 'xlsx.full.min.js?v=2');
 
 var DESCRIPCION = [/descrip/, /detalle/, /denominacion/, /producto/, /articulo/, /nombre/, /concepto/, /^item/];
 var CODIGO = /^(cod|art|sku|ref|nro|num|item|id\b|n°)/;
@@ -234,9 +235,9 @@ function abrir(buffer, nombre) {
   return XLSX.read(new Uint8Array(buffer), op);
 }
 
-onmessage = function (e) {
+function leerExcel(buffer, nombre) {
   try {
-    var libro = abrir(e.data.buffer, e.data.nombre);
+    var libro = abrir(buffer, nombre);
     var salida = { grupos: [], claves: {}, items: [] };
     libro.SheetNames.forEach(function (n, i) {
       var info = libro.Workbook && libro.Workbook.Sheets && libro.Workbook.Sheets[i];
@@ -252,9 +253,11 @@ onmessage = function (e) {
       });
     });
     var conPrecio = salida.items.some(function (it) { return it.p.some(function (p) { return p != null; }); });
-    if (!conPrecio) postMessage({ error: 'no encontré productos con precio adentro.' });
-    else postMessage({ grupos: salida.grupos, items: salida.items });
+    if (!conPrecio) return { error: 'no tiene productos con precio adentro.' };
+    return { grupos: salida.grupos, items: salida.items };
   } catch (err) {
-    postMessage({ error: /password|encrypt/i.test(err && err.message) ? 'tiene contraseña. Abrilo en Excel, guardalo sin contraseña y volvé a cargarlo.' : 'no se pudo leer. Probá abrirlo en Excel y guardarlo de nuevo.' });
+    return { error: /password|encrypt/i.test(err && err.message) ? 'tiene contraseña. Abrilo en Excel, guardalo sin contraseña y volvé a cargarlo.' : 'no se pudo leer. Probá abrirlo en Excel y guardarlo de nuevo.' };
   }
-};
+}
+
+if (EN_SEGUNDO_PLANO) onmessage = function (e) { postMessage(leerExcel(e.data.buffer, e.data.nombre)); };
