@@ -36,7 +36,7 @@
     });
     if (job.heading) job.el.removeAttribute("aria-label");
   }
-  function type(job, done) {
+  function type(job) {
     var n = job.chars.length, total = Math.min(1500, Math.max(420, n * 42)), shown = 0, t0 = 0, caret = null;
     requestAnimationFrame(function tick(now) {
       if (!t0) t0 = now;
@@ -48,17 +48,13 @@
         last.classList.add("is-caret"); caret = last;
       }
       if (shown < n) { requestAnimationFrame(tick); return; }
-      if (done) done();
       setTimeout(function () { restore(job); }, 700); // el cursor se queda un momento al final
     });
   }
 
-  /* portada: primero el título, después la bajada */
-  var title = document.querySelector(".hero__title"), tag = document.querySelector(".hero__tag");
-  if (title && tag) {
-    var a = prepare(title), b = prepare(tag);
-    setTimeout(function () { type(a, function () { type(b); }); }, 250);
-  }
+  /* portada */
+  var title = document.querySelector(".hero__title");
+  if (title) { var job = prepare(title); setTimeout(function () { type(job); }, 250); }
 
   var jobs = new Map();
   var ioType = new IntersectionObserver(function (es) {

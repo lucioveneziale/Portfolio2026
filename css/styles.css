@@ -103,7 +103,6 @@ em{font-style:italic;font-weight:300}
 .hero__copy{align-self:start;justify-self:start;width:fit-content}
 .hero__title{margin:.8rem 0 0;font-weight:500;font-size:clamp(2.8rem,7.6vw,6.8rem);line-height:.94;letter-spacing:-.045em;text-wrap:balance;max-width:10ch}
 .hero__title em{font-weight:300;letter-spacing:-.05em}
-.hero__tag{margin-top:1.4rem;font-weight:600;font-size:clamp(1rem,1.6vw,1.25rem);letter-spacing:-.01em;max-width:34ch}
 .hero__foot{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .hero__note{background:var(--bg);padding:14px 16px;max-width:360px;line-height:1.5}
 .hero__note strong{font-weight:600}
@@ -405,23 +404,25 @@ summary::-webkit-details-marker{display:none}
 @keyframes girar{from{transform:rotateX(58deg) rotateZ(-42deg) scale(.74)}to{transform:rotateX(10deg) rotateY(-18deg) scale(1)}}
 
 /* recursos usados: miniatura animada + nombre + etiqueta HTML real */
-.uso__h{margin-top:clamp(36px,5vw,64px);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.8rem);letter-spacing:-.03em}
+.uso__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px clamp(32px,5vw,80px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.uso__h{font-weight:600;font-size:1.25rem;letter-spacing:-.02em}
 .uso__h em{font-style:normal;color:var(--red-text)}
-.uso{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px)}
-.uso li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}
-.uso__txt{display:grid;gap:6px}
+.uso{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.uso+.more{margin-top:6px}
+.uso li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
+.uso__txt{display:grid;gap:2px}
 .uso__txt b{font-weight:600;line-height:1.2}
 .uso code{font-family:var(--f-mono);font-size:1rem;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
-.mini{position:relative;display:grid;place-items:center;height:92px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);perspective:300px}
+.mini{position:relative;display:grid;place-items:center;height:68px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);perspective:300px}
 .mini img,.mini i,.mini svg{position:absolute}
 .mini img{width:100%;height:100%;object-fit:cover}
-.mini svg{width:64px;height:64px;fill:none;stroke:var(--text);stroke-width:2}
+.mini svg{width:50px;height:50px;fill:none;stroke:var(--text);stroke-width:2}
 .mini--rulo{transform-style:flat}
-.mini--rulo img{width:38px;height:50px;animation:m-rulo 7s linear infinite}
+.mini--rulo img{width:30px;height:40px;animation:m-rulo 7s linear infinite}
 .mini--rulo img:nth-child(2){animation-delay:-2.33s}
 .mini--rulo img:nth-child(3){animation-delay:-4.66s}
 @keyframes m-rulo{from{transform:translateZ(-60px) rotateY(0) translateZ(46px)}to{transform:translateZ(-60px) rotateY(1turn) translateZ(46px)}}
-.mini--banda img{left:0;width:58px;height:44px;transform:translateX(-62px);animation:m-banda 9s linear infinite}
+.mini--banda img{left:0;width:58px;height:38px;transform:translateX(-62px);animation:m-banda 9s linear infinite}
 .mini--banda img:nth-child(2){animation-delay:-2.25s}
 .mini--banda img:nth-child(3){animation-delay:-4.5s}
 .mini--banda img:nth-child(4){animation-delay:-6.75s}
@@ -432,22 +433,22 @@ summary::-webkit-details-marker{display:none}
 .mini--pixel i:nth-of-type(3){left:69px;top:0;background:var(--bg);animation-delay:-1.6s}
 .mini--pixel i:nth-of-type(4){left:23px;top:69px;background:var(--muted);animation-delay:-2.4s}
 @keyframes m-pixel{50%{transform:translate(23px,-23px)}75%{opacity:0}}
-.mini--fold i{left:14px;right:14px;top:16px;height:14px;border:1px solid var(--line-2)}
-.mini--fold i:nth-child(2){top:34px;height:26px;background:var(--red);border-color:var(--red);transform-origin:top;animation:m-fold 4s var(--ease) infinite alternate}
-.mini--fold i:nth-child(3){top:64px}
+.mini--fold i{left:12px;right:12px;top:9px;height:10px;border:1px solid var(--line-2)}
+.mini--fold i:nth-child(2){top:23px;height:21px;background:var(--red);border-color:var(--red);transform-origin:top;animation:m-fold 4s var(--ease) infinite alternate}
+.mini--fold i:nth-child(3){top:48px}
 @keyframes m-fold{0%,25%{transform:scaleY(.08)}75%,100%{transform:none}}
-.mini--blur b{font-size:2.6rem;font-weight:600;letter-spacing:-.05em;animation:m-blur 2.6s ease-in-out infinite alternate}
+.mini--blur b{font-size:2rem;font-weight:600;letter-spacing:-.05em;animation:m-blur 2.6s ease-in-out infinite alternate}
 @keyframes m-blur{0%,20%{transform:translateY(-14px)}50%{filter:blur(3px)}80%,100%{transform:translateY(14px)}}
-.mini--capas i{width:58px;height:38px;border:1px solid var(--text);background:rgba(30,31,34,.8);transform:rotateX(52deg) rotateZ(-34deg);animation:m-capas 3.6s var(--ease) infinite alternate}
-.mini--capas i:nth-child(2){--z:16px;border-color:var(--red-text)}
-.mini--capas i:nth-child(3){--z:32px;background:none}
+.mini--capas i{width:46px;height:30px;border:1px solid var(--text);background:rgba(30,31,34,.8);transform:rotateX(52deg) rotateZ(-34deg);animation:m-capas 3.6s var(--ease) infinite alternate}
+.mini--capas i:nth-child(2){--z:11px;border-color:var(--red-text)}
+.mini--capas i:nth-child(3){--z:22px;background:none}
 @keyframes m-capas{from{transform:rotateX(52deg) rotateZ(-34deg) translateZ(0)}to{transform:rotateX(52deg) rotateZ(-34deg) translateZ(var(--z,0px))}}
 .mini--remera svg{animation:m-giro 6s linear infinite}
 .mini--remera circle{fill:var(--red);stroke:none}
 @keyframes m-giro{to{transform:rotateY(1turn)}}
 .mini--ascii b{font:400 1rem/1 var(--f-mono);color:var(--red-text);white-space:nowrap;animation:m-ascii 2.4s steps(4) infinite}
 @keyframes m-ascii{to{transform:translateX(-19px)}}
-.mini--cristal i{width:62px;height:56px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:m-cristal 4s ease-in-out infinite alternate}
+.mini--cristal i{width:48px;height:42px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:m-cristal 4s ease-in-out infinite alternate}
 @keyframes m-cristal{from{transform:rotateY(-24deg) rotateX(8deg)}to{transform:rotateY(24deg) rotateX(-8deg)}}
 .mini--video img{animation:m-video 6s ease-in-out infinite alternate}
 .mini--video i{border:solid transparent;border-width:13px 0 13px 21px;border-left-color:var(--text)}
