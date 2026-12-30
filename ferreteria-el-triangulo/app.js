@@ -6,7 +6,7 @@
   var POR_PAGINA = 40;   // resultados que se dibujan por vez
 
   var $ = function (id) { return document.getElementById(id); };
-  var listas = [], encontrados = [], mostrados = 0, db = null, cargando = false, abiertas = {}, espera;
+  var listas = [], encontrados = [], mostrados = 0, db = null, cargando = false, espera;
 
   /* ---------- Guardado ---------- */
   function abrirBase() {
@@ -100,13 +100,14 @@
   function buscar() {
     var q = $('q').value, ps = palabras(q);
     $('limpiar').hidden = !q;
+    $('sugerencias').hidden = !!ps.length || !$('palabras').firstChild;
     $('resultados').textContent = '';
     $('mas').hidden = true;
     encontrados = []; mostrados = 0;
     if (!ps.length) {
       var total = enUso().reduce(function (s, l) { return s + l.items.length; }, 0);
       $('resumen').textContent = total ? miles(total) + ' productos listos para buscar.'
-        : 'No hay ninguna lista en uso. Entrá a Archivos y prendé al menos una.';
+        : 'No hay ninguna lista en uso. Entrá a «Mis Excel» y tocá «Volver a usar» en alguna.';
       return;
     }
     encontrados = filtrar(ps, true);
@@ -205,7 +206,7 @@
   }
   // Si la página se abre con doble clic desde una carpeta no hay segundo plano: se lee acá mismo
   function leerDirecto(buffer, nombre) {
-    var listo = window.leerExcel ? Promise.resolve() : script('xlsx.full.min.js?v=2').then(function () { return script('lector.js?v=2'); });
+    var listo = window.leerExcel ? Promise.resolve() : script('xlsx.full.min.js?v=4').then(function () { return script('lector.js?v=4'); });
     return listo.then(function () { return window.leerExcel(buffer, nombre); });
   }
   function leer(archivo) {
@@ -215,7 +216,7 @@
       fr.onerror = function () { ok({ error: 'no se pudo abrir. Si está abierto en Excel, cerralo y probá de nuevo.' }); };
       fr.onload = function () {
         if (location.protocol === 'file:') { leerDirecto(fr.result, archivo.name).then(ok, fallo); return; }
-        var w = new Worker('lector.js?v=2');
+        var w = new Worker('lector.js?v=4');
         w.onmessage = function (e) { w.terminate(); ok(e.data); };
         w.onerror = function () { w.terminate(); fallo(); };
         w.postMessage({ buffer: fr.result, nombre: archivo.name }, [fr.result]);
@@ -247,10 +248,10 @@
       if (!o.activa) return;
       if (momento(o) > momento(l)) {
         l.activa = false;
-        aviso('«' + l.nombre + '» es más vieja que «' + o.nombre + '», así que quedó guardada sin usarse. Podés prenderla en la carpeta.');
+        aviso('«' + l.nombre + '» es más vieja que «' + o.nombre + '», así que quedó guardada. Si la querés usar igual, tocá «Volver a usar».');
       } else {
         o.activa = false; tareas.push(guardar(o));
-        aviso('Ahora se usa «' + l.nombre + '». La anterior' + (o.nombre !== l.nombre ? ', «' + o.nombre + '»,' : '') + ' quedó guardada en la carpeta, sin usarse.');
+        aviso('Ahora se usa «' + l.nombre + '». La anterior' + (o.nombre !== l.nombre ? ', «' + o.nombre + '»,' : '') + ' quedó guardada por si la necesitás.');
       }
     });
     listas.push(l);
@@ -284,7 +285,7 @@
             grupos: r.grupos, items: r.items
           };
           bien++;
-          if (l.grupos.some(function (g) { return opciones(g).length > 1; })) { revisar++; abiertas[l.id] = true; }
+          if (l.grupos.some(function (g) { return opciones(g).length > 1; })) revisar++;
           return incorporar(l);
         });
       });
@@ -292,8 +293,8 @@
       progreso.parentNode.removeChild(progreso);
       if (bien) {
         var n = aviso((bien === 1 ? 'Listo, se cargó 1 archivo.' : 'Listo, se cargaron ' + bien + ' archivos.') +
-          (revisar ? ' Hay listas con más de un precio: fijate en la carpeta que esté elegido el correcto.' : ''), 'bien');
-        n.appendChild(boton('Ir a buscar', '', function () { ver('buscar'); }));
+          (revisar ? ' Hay listas con más de un precio: abajo podés elegir cuál usar.' : ''), 'bien');
+        n.appendChild(boton('Buscar un producto', '', function () { ver('buscar'); }));
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
       }
       cargando = false;
@@ -319,7 +320,7 @@
     if (!ops.length) return null;
     var d = nodo('div', 'columna'), ej = nodo('div', 'origen', ejemplo(l, gi));
     if (ops.length > 1) {
-      var et = nodo('label', '', '¿Qué precio usamos?'), s = nodo('select');
+      var et = nodo('label', '', 'Esta lista tiene varios precios. ¿Cuál usamos?'), s = nodo('select');
       s.id = 'col-' + l.id + '-' + gi; et.htmlFor = s.id;
       ops.forEach(function (k) {
         var o = nodo('option', '', g.cols[k].toUpperCase());
@@ -328,77 +329,91 @@
       });
       s.onchange = function () { g.sel = Number(s.value); ej.textContent = ejemplo(l, gi); guardar(l); };
       d.appendChild(et); d.appendChild(s);
-    } else d.appendChild(nodo('div', '', 'Precio tomado de: ' + g.cols[g.sel].toUpperCase()));
+    } 
     d.appendChild(ej);
     return d;
   }
 
   function dibujarArchivo(l) {
-    var li = nodo('li', l.activa ? 'archivo' : 'archivo apagado'), fila = nodo('div', 'fila'), datos = nodo('div', 'info');
-    datos.appendChild(nodo('div', 'lista-nombre', l.nombre));
-    datos.appendChild(nodo('div', 'origen', miles(l.items.length) + (l.items.length === 1 ? ' producto' : ' productos') +
-      ' · Cargada el ' + new Date(l.fecha).toLocaleDateString('es-AR')));
+    var li = nodo('li', 'archivo'), fila = nodo('div', 'fila'), datos = nodo('div', 'info');
+    fila.appendChild(nodo('span', 'hoja', 'XLS'));
+    fila.firstChild.setAttribute('aria-hidden', 'true');
+    datos.appendChild(nodo('h4', '', l.nombre));
+    datos.appendChild(nodo('p', 'origen', nombrePeriodo(momento(l)) + ' · ' + miles(l.items.length) + (l.items.length === 1 ? ' producto' : ' productos')));
     fila.appendChild(datos);
-
-    var et = nodo('label', 'llave'), ch = nodo('input'), estado = nodo('span', '', l.activa ? 'En uso' : 'Sin usar');
-    ch.type = 'checkbox'; ch.checked = l.activa;
-    ch.setAttribute('role', 'switch');
-    ch.setAttribute('aria-label', 'Usar «' + l.nombre + '» en la búsqueda');
-    ch.onchange = function () {
-      l.activa = ch.checked;
-      estado.textContent = l.activa ? 'En uso' : 'Sin usar';
-      li.className = l.activa ? 'archivo' : 'archivo apagado';
-      guardar(l); contar();
-    };
-    et.appendChild(estado); et.appendChild(ch); et.appendChild(nodo('i'));
-    fila.appendChild(et);
     li.appendChild(fila);
 
-    var det = nodo('details');
-    det.open = !!abiertas[l.id];
-    det.ontoggle = function () { abiertas[l.id] = det.open; };
-    det.appendChild(nodo('summary', '', 'Precio y nombre'));
-    l.grupos.forEach(function (g, gi) { var d = dibujarPrecio(l, g, gi); if (d) det.appendChild(d); });
-    det.appendChild(boton('Cambiar nombre', 'claro chico', function () {
+    // El precio se muestra siempre; si el Excel trae muchas tablas distintas, el resto va plegado
+    var precios = l.grupos.map(function (g, gi) { return dibujarPrecio(l, g, gi); }).filter(Boolean);
+    precios.slice(0, 2).forEach(function (d) { li.appendChild(d); });
+    if (precios.length > 2) {
+      var det = nodo('details');
+      det.appendChild(nodo('summary', '', 'Ver los otros precios de este Excel (' + (precios.length - 2) + ')'));
+      precios.slice(2).forEach(function (d) { det.appendChild(d); });
+      li.appendChild(det);
+    }
+
+    var ac = nodo('div', 'acciones');
+    var usar = boton(l.activa ? 'Dejar de usar' : 'Volver a usar', (l.activa ? 'claro' : '') + ' chico', function () {
+      l.activa = !l.activa;
+      guardar(l); dibujarListas();
+      var nuevo = document.querySelector('[data-usar="' + l.id + '"]');   // el foco sigue a la lista
+      if (nuevo) nuevo.focus();
+    });
+    usar.setAttribute('data-usar', l.id);
+    ac.appendChild(usar);
+    ac.appendChild(boton('Cambiar nombre', 'claro chico', function () {
       var n = prompt('Nombre de la lista:', l.nombre);
       if (n && n.trim()) { l.nombre = n.trim(); guardar(l); dibujarListas(); }
     }));
-
-    var pie = nodo('div', 'pie');
-    pie.appendChild(det);
-    var borrar = boton('Eliminar', 'borrar chico', function () {
+    ac.appendChild(boton('Eliminar', 'borrar chico', function () {
       if (cargando || !confirm('¿Eliminar «' + l.nombre + '» de la página? Tu archivo de Excel original no se toca.')) return;
       operar('readwrite', function (s) { return s.delete(l.id); }).catch(function () {});
       listas.splice(listas.indexOf(l), 1);
       $('avisos').textContent = '';
       dibujarListas();
-    });
-    borrar.setAttribute('aria-label', 'Eliminar ' + l.nombre);
-    pie.appendChild(borrar);
-    li.appendChild(pie);
+    }));
+    Array.prototype.forEach.call(ac.children, function (b) { b.setAttribute('aria-label', b.textContent + ': ' + l.nombre); });
+    li.appendChild(ac);
     return li;
   }
 
   function enUso() { return listas.filter(function (l) { return l.activa; }); }
-  function contar() {
-    $('cant-listas').textContent = listas.length ? String(listas.length) : '';
-    $('estado-carpeta').textContent = listas.length ? enUso().length + ' de ' + listas.length + ' en uso' : '';
-  }
 
   function dibujarListas() {
-    contar();
-    var caja = $('listas'), ultimo = null, ul;
+    var hay = listas.length > 0, caja = $('listas');
+    $('cant-listas').textContent = hay ? String(listas.length) : '';
+    $('vista-listas').className = hay ? '' : 'primera-vez';
+    $('titulo-listas').textContent = hay ? 'Mis Excel' : 'Empecemos: cargá tus listas de precios';
+    $('titulo-zona').textContent = hay ? 'Agregar más Excel' : 'Arrastrá tus Excel hasta acá';
     caja.textContent = '';
-    $('carpeta-vacia').hidden = !!listas.length;
-    listas.slice().sort(function (a, b) {
+    var orden = listas.slice().sort(function (a, b) {
       return momento(b) - momento(a) || a.nombre.localeCompare(b.nombre) || b.fecha - a.fecha;
-    }).forEach(function (l) {
-      if (momento(l) !== ultimo) {
-        ultimo = momento(l);
-        caja.appendChild(nodo('h3', '', nombrePeriodo(ultimo)));
-        caja.appendChild(ul = nodo('ul'));
-      }
-      ul.appendChild(dibujarArchivo(l));
+    });
+    [['Se usan al buscar', '', true],
+     ['Guardadas', 'No aparecen al buscar. Quedan acá por si las necesitás.', false]].forEach(function (s) {
+      var estas = orden.filter(function (l) { return !!l.activa === s[2]; });
+      if (!estas.length) return;
+      caja.appendChild(nodo('h3', '', s[0] + ' (' + estas.length + ')'));
+      if (s[1]) caja.appendChild(nodo('p', 'origen', s[1]));
+      var ul = nodo('ul', s[2] ? '' : 'guardadas');
+      estas.forEach(function (l) { ul.appendChild(dibujarArchivo(l)); });
+      caja.appendChild(ul);
+    });
+  }
+
+  // Palabras más comunes de las listas, para probar con un toque
+  function dibujarSugerencias() {
+    var cuenta = {}, caja = $('palabras');
+    enUso().forEach(function (l) {
+      l.items.forEach(function (it) {
+        var m = /^[a-zñáéíóúü]{4,}(?=\s|$)/i.exec(it.d);
+        if (m) { var p = m[0].toLowerCase(); cuenta[p] = (cuenta[p] || 0) + 1; }
+      });
+    });
+    caja.textContent = '';
+    Object.keys(cuenta).sort(function (a, b) { return cuenta[b] - cuenta[a]; }).slice(0, 8).forEach(function (p) {
+      caja.appendChild(boton(p, 'claro', function () { $('q').value = p; buscar(); $('q').focus(); }));
     });
   }
 
@@ -418,14 +433,14 @@
     if (cual === 'buscar' && !listas.length) {
       cual = 'listas';
       $('avisos').textContent = '';
-      aviso('Primero cargá tus listas de precios. Después vas a poder buscar.');
+      aviso('Para buscar, primero cargá al menos un Excel.');
     }
     ['buscar', 'listas'].forEach(function (v) {
       $('vista-' + v).hidden = v !== cual;
       if (v === cual) $('ir-' + v).setAttribute('aria-current', 'page');
       else $('ir-' + v).removeAttribute('aria-current');
     });
-    if (cual === 'buscar') { dibujarFiltro(); buscar(); $('q').focus(); }
+    if (cual === 'buscar') { dibujarFiltro(); dibujarSugerencias(); buscar(); $('q').focus(); }
     else dibujarListas();
   }
 

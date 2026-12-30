@@ -2,7 +2,7 @@
    Cada distribuidor arma su lista distinto: acá se detecta qué columna es la
    descripción, el código y el precio. */
 var EN_SEGUNDO_PLANO = typeof importScripts === 'function';
-if (EN_SEGUNDO_PLANO) importScripts('comun.js?v=2', 'xlsx.full.min.js?v=2');
+if (EN_SEGUNDO_PLANO) importScripts('comun.js?v=4', 'xlsx.full.min.js?v=4');
 
 var DESCRIPCION = [/descrip/, /detalle/, /denominacion/, /producto/, /articulo/, /nombre/, /concepto/, /^item/];
 var CODIGO = /^(cod|art|sku|ref|nro|num|item|id\b|n°)/;
